@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="151.26579"
+   height="151.26779"
+   viewBox="0 0 151.26579 151.26779"
+   fill="none"
+   version="1.1"
+   id="svg3"
+   sodipodi:docname="icon.svg"
+   inkscape:version="1.3 (0e150ed, 2023-07-21)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs3" />
+  <sodipodi:namedview
+     id="namedview3"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="0.46166432"
+     inkscape:cx="345.48912"
+     inkscape:cy="-20.577722"
+     inkscape:window-width="1512"
+     inkscape:window-height="840"
+     inkscape:window-x="1180"
+     inkscape:window-y="38"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="svg3" />
+  <path
+     d="m 101.02338,101.02538 c -17.832002,17.832 -37.083902,30.14 -53.409602,35.904 -17.1297,6.047 -27.354,3.85 -31.7887,-0.584 -4.4347,-4.435 -6.6314007,-14.659 -0.5841,-31.789 5.7635,-16.326003 18.0716,-35.577303 35.9038,-53.409603 17.8323,-17.8322 37.0836,-30.1403 53.409602,-35.9038 17.13,-6.0472991 27.354,-3.8506 31.789,0.5841 4.434,4.4347 6.631,14.659 0.584,31.7887 -5.764,16.3257 -18.072,35.5776 -35.904,53.409603 z"
+     stroke="#000000"
+     stroke-width="21"
+     id="path1" />
+  <path
+     d="m 50.241478,100.12338 c -17.8322,-17.832003 -30.1401,-37.083803 -35.9033,-53.409803 -6.0469007,-17.1297 -3.8501,-27.3547 0.5853,-31.7901 4.4354,-4.4354 14.6604,-6.6321991 31.7902,-0.5853 16.3259,5.7632 35.5767,18.0711 53.409702,35.9033 17.832,17.8322 30.14,37.0839 35.903,53.409903 6.047,17.129 3.85,27.354 -0.586,31.79 -4.435,4.435 -14.66,6.632 -31.79,0.585 -16.326002,-5.763 -35.576702,-18.071 -53.408902,-35.903 z"
+     stroke="#000000"
+     stroke-width="21"
+     id="path2" />
+</svg>
