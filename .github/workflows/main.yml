@@ -26,9 +26,12 @@ jobs:
         git config --global user.name 'github-actions[bot]'
         git config --global user.email 'github-actions[bot]@users.noreply.github.com'
         mkdir $RUNNER_TEMP/pages_build
-        cp -r dist/* $RUNNER_TEMP/pages_build
+        cp -r ./dist/* $RUNNER_TEMP/pages_build
         git checkout -b pages
         cp -r $RUNNER_TEMP/pages_build/* .
         git add .
         git commit -m 'Deploy to GitHub Pages'
         git push origin pages --force
+
+permissions: 
+  contents: write
