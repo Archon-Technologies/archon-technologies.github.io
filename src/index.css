@@ -19,6 +19,14 @@
   }
 }
 
+.text-shadow-white {
+  text-shadow: 0 0 10px #fff;
+}
+
+.archon-icon-shadow-white {
+  filter: invert() drop-shadow(0 0 8px #fff);
+}
+
 button {
   font-family: 'Inter', sans-serif;
 }

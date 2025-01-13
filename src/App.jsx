@@ -56,15 +56,15 @@ function App() {
               <div className="w-1/3">
                 <p className="text-center font-bold text-gray-500 line-through -mb-1">3-12 months</p>
                 <div className="flex items-center justify-center space-x-1 ">
-                  <img src={Icon} className="invert aspect-square h-3 content-baseline" />
-                  <p className="text-center font-bold">1 week</p>
+                  <img src={Icon} className="aspect-square h-3 content-baseline archon-icon-shadow-white" />
+                  <p className="text-center font-bold text-shadow-white">1 week</p>
                 </div>
               </div>
               <div className="w-1/3">
                 <p className="text-center font-bold text-gray-500 line-through -mb-1">4-6 months</p>
                 <div className="flex items-center justify-center space-x-1 ">
-                  <img src={Icon} className="invert aspect-square h-3 content-baseline" />
-                  <p className="text-center font-bold">2 months</p>
+                  <img src={Icon} className="aspect-square h-3 content-baseline archon-icon-shadow-white" />
+                  <p className="text-center font-bold text-shadow-white">2 months</p>
                 </div>
               </div>
               <div className="w-1/3">
