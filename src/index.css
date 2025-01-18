@@ -38,4 +38,43 @@ body {
 
 html {
   overflow-x: hidden;
+  width: 100vw;
+}
+
+.typing-animation {
+  color: #fff;
+  display: inline-block;
+  overflow: hidden;
+  border-right: 2px solid #4ade80;
+  white-space: nowrap;
+  width: 0;
+  animation: typing 7s steps(29, end) infinite,
+             blink-caret .75s step-end infinite;
+}
+
+@keyframes typing {
+  0% {
+    width: 0;
+  }
+  14% {
+    width: 29ch;
+  }
+  85% {
+    width: 29ch;
+  }
+  85.01% {
+    width: 0;
+  }
+  100% {
+    width: 0;
+  }
+}
+
+@keyframes blink-caret {
+  0%, 100% {
+    border-color: transparent;
+  }
+  50% {
+    border-color: #4ade80;
+  }
 }
