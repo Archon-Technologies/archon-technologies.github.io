@@ -107,6 +107,14 @@ function App() {
             </div>
           </div>
         </section>
+        <section className="my-16 flex items-center justify-center flex-col">
+          <p className="text-5xl font-bold mb-4 text-center">Built by former government staffers.</p>
+          <div className="flex justify-center items-center md:gap-16 gap-1 mt-8">
+            <img src={Statelogo} alt="State Logo" className="h-20 object-contain" />
+            <img src={Nistlogo} alt="NIST Logo" className="h-20 object-contain" />
+            <img src={Georgialogo} alt="Georgia Logo" className="h-20 object-contain" />
+          </div>
+        </section>
       </div>
       <section className="bg-black text-white">
         <div className="max-w-[1200px] mx-auto p-10 py-14 w-screen flex md:flex-row flex-col justify-center items-center">
