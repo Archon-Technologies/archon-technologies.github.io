@@ -24,7 +24,8 @@ function App() {
           <div className="space-y-6">
             <img src={WordmarkBlack} className="h-14" />
             <p className="font-bold text-6xl">Get FedRAMP<br className="md:block hidden" /> in months</p>
-            <Button className={"mt-2 hover:bg-[#1f1f1f] hover:text-white"} url={NOTION_URL}>Get started now</Button>
+            <p className="font text-3l">Our software platform integrates to your<br className="md:block hidden" /> codebase and automates the FedRAMP process.</p>
+            <Button className={"mt-2 hover:bg-[#8f8f8f] hover:text-white"} url={NOTION_URL}>Get started now</Button>
           </div>
           <div className="absolute -z-10 md:-right-24 -right-[200px] md:top-0 top-16 h-full flex items-center">
             <img src={Capitol} className="aspect-auto md:h-[450px] h-[300px] md:opacity-100 opacity-40 object-contain" />
@@ -34,7 +35,7 @@ function App() {
       <section className="flex items-center flex-col bg-black text-white">
         <div className="max-w-[1200px] mx-auto p-10 py-14 w-screen">
           <p className="text-5xl font-bold mb-4 text-center">Save $1M and 10 months.</p>
-          <p className="max-w-[600px] mb-4 mx-auto text-center"><b>Say that 10x faster.</b> We're binary about it too.</p>
+          <p className="max-w-[600px] mb-4 mx-auto text-center"><b>Say that 10x faster.</b></p>
         </div>
         <div className="w-screen relative py-10">
           <div className="absolute top-1/2 w-full h-[1px] bg-white flex flex-col items-center justify-center md:pr-0 pr-10">
@@ -60,21 +61,21 @@ function App() {
             </div>
             <div className="md:max-w-[1200px] max-w-[360px] px-10 py-2 w-screen flex mt-5">
               <div className="w-1/3">
-                <p className="text-center font-bold text-gray-500 line-through -mb-1">3-12 months</p>
+                <p className="text-center font-bold text-gray-500 line-through -mb-1 text-lg">3-12 months</p>
                 <div className="flex items-center justify-center space-x-1 ">
-                  <img src={Icon} className="aspect-square h-3 content-baseline archon-icon-shadow-white" />
-                  <p className="text-center font-bold text-shadow-white">1 week</p>
+                  <img src={Icon} className="aspect-square h-5 content-baseline archon-icon-shadow-white" />
+                  <p className="text-center font-bold text-shadow-white text-lg">1 week</p>
                 </div>
               </div>
               <div className="w-1/3">
-                <p className="text-center font-bold text-gray-500 line-through -mb-1">4-6 months</p>
+                <p className="text-center font-bold text-gray-500 line-through -mb-1 text-lg">4-6 months</p>
                 <div className="flex items-center justify-center space-x-1 ">
-                  <img src={Icon} className="aspect-square h-3 content-baseline archon-icon-shadow-white" />
-                  <p className="text-center font-bold text-shadow-white">2 months</p>
+                  <img src={Icon} className="aspect-square h-5 content-baseline archon-icon-shadow-white" />
+                  <p className="text-center font-bold text-shadow-white text-lg">2 months</p>
                 </div>
               </div>
               <div className="w-1/3">
-                <p className="text-center font-bold text-gray-500 ">3-8 months</p>
+                <p className="text-center font-bold text-gray-500 text-lg">3-8 months</p>
               </div>
             </div>
           </div>
@@ -101,7 +102,7 @@ function App() {
               </div>
               <div className="w-full md:w-1/2 text-right">
                 <h3 className="text-white text-4xl md:text-6xl font-bold mb-3 md:mb-5 text-center md:text-left">Instant integration.</h3>
-                <p className="text-gray-300 text-center md:text-left">Your engineering team could integrate in a week. Don't lose 5 months of velocity learning the unwritten rules of FedRAMP.</p>
+                <p className="text-gray-300 text-center md:text-left">Your engineering team could integrate in a week. Don't lose months of velocity learning the unwritten rules of FedRAMP.</p>
               </div>
             </div>
           </div>
