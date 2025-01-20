@@ -19,13 +19,28 @@ function App() {
 
   return (
     <>
-      <div className="max-w-[1200px] mx-auto p-10 w-screen">
+      <nav className="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur-lg z-50 border-b border-gray-100">
+        <div className="max-w-[1200px] mx-auto px-10 py-4 flex items-center">
+          <div className="w-1/3">
+            <img src={WordmarkBlack} className="h-8 md:h-10" alt="Archon Logo" />
+          </div>
+          <div className="w-1/3 flex justify-center">
+            <a href="/why-archon" className="font-medium text-gray-600 hover:text-black transition-colors">
+              Why Archon?
+            </a>
+          </div>
+          <div className="w-1/3 flex justify-end">
+            <Button url={NOTION_URL}>Get started now</Button>
+          </div>
+        </div>
+      </nav>
+
+      <div className="max-w-[1200px] mx-auto p-10 w-screen pt-32">
         <section className="flex items-center md:h-[500px] h-[400px] justify-between relative">
           <div className="space-y-6">
-            <img src={WordmarkBlack} className="h-14" />
-            <p className="font-bold text-6xl">Get FedRAMP<br className="md:block hidden" /> in months</p>
-            <p className="font text-3l">Our software platform integrates to your<br className="md:block hidden" /> codebase and automates the FedRAMP process.</p>
-            <Button className={"mt-2"} url={NOTION_URL}>Get started now</Button>
+            <p className="font-bold text-6xl">Get FedRAMP<br className="md:block hidden" />compliant in months</p>
+            <p className="font text-3l">Our software platform directly integrates to your<br className="md:block hidden" /> codebase and automates the FedRAMP process.</p>
+            <Button className="mt-2 bg-gray-200 hover:bg-gray-400 transition-colors" url={NOTION_URL}>Get started now</Button>
           </div>
           <div className="absolute -z-10 md:-right-24 -right-[200px] md:top-0 top-16 h-full flex items-center">
             <img src={Capitol} className="aspect-auto md:h-[450px] h-[300px] md:opacity-100 opacity-40 object-contain" />
@@ -85,7 +100,7 @@ function App() {
         </div>
       </section>
       <div className="max-w-[1200px] mx-auto p-10 py-14 w-screen">
-        <section className="my-8">
+        <section id="why-archon" className="my-8">
           <p className="text-5xl font-bold mb-4 text-center">Own your ATO.</p>
           <p className="max-w-[600px] mb-4 mx-auto text-center">
             Unlike other solutions which rely on significant change request (SCR) authority to accelerate the fedRAMP timeline, we don't cut corners—allowing you to own the ATO for your end product. This prevents vendor lock-in and expensive recurring platform fees.
@@ -102,7 +117,7 @@ function App() {
               </div>
               <div className="w-full md:w-1/2 text-right">
                 <h3 className="text-white text-4xl md:text-6xl font-bold mb-3 md:mb-5 text-center md:text-left">Instant integration.</h3>
-                <p className="text-gray-300 text-center md:text-left">Your engineering team could integrate in a week. Don't lose months of velocity learning the unwritten rules of FedRAMP.</p>
+                <p className="text-gray-300 text-center md:text-left">Your engineering team could integrate your codebase in a week to our SDK. Don't lose months of velocity learning the unwritten rules of FedRAMP.</p>
               </div>
             </div>
           </div>
@@ -137,7 +152,7 @@ function App() {
 
               </p> */}
               <img src={Archon} alt="Archon Logo" className="h-16 mr-8 float-right" />
-              <p className="text-left text-[#7f7f7f]">© 2025 Archon Technologies Inc. All right reserved.</p>
+              <p className="text-left text-[#7f7f7f]">© 2025 Archon Technologies</p>
             </div>
             <div className="md:mt-0 md:mt-10 mt-5">
 

@@ -17,7 +17,7 @@ const Button = ({ children, className, url }) => {
             window.gtag('event', 'conversion', {
                 'event_category': 'engagement',
                 'event_label': 'Get Started Click',
-                'value': 1
+                'value': 1,
             });
 
             // Small delay to ensure tracking is sent before redirect
