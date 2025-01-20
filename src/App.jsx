@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 // import { Alert32Regular, Apps32Regular, AppsList24Regular, ContractUpRight32Regular, Door28Regular, Key32Regular, LockClosed32Regular, PeopleTeam32Regular, PlugConnected32Regular, Sparkle32Regular } from "@fluentui/react-icons"
 // import Arch from "./assets/arch.svg"
 import Archon from "./assets/archon.svg"
@@ -24,9 +25,9 @@ function App() {
           <div className="flex items-center gap-4 md:gap-10 w-full">
             <img src={WordmarkBlack} className="h-8 md:h-10" alt="Archon Logo" />
             <div className="flex-grow flex justify-center">
-              <a href="/why-archon" className="font-medium text-gray-600 font-['Futura'] hover:text-black transition-colors whitespace-nowrap">
+              <Link to="/why-archon" className="font-medium text-gray-600 font-['Futura'] hover:text-black transition-colors whitespace-nowrap">
                 Why Archon?
-              </a>
+              </Link>
             </div>
             <div className="flex justify-end">
               <Button url={NOTION_URL} className="font-['Futura'] text-sm md:text-base">Get started now</Button>

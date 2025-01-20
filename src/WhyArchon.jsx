@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { Link } from "react-router-dom";
 import Button from './Button';
 import WordmarkBlack from "./assets/wordmark-black.svg";
 import Archon from "./assets/archon.svg";
@@ -41,9 +42,9 @@ function WhyArchon() {
     <>
       <nav className="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur-lg z-50 border-b border-gray-100">
         <div className="max-w-[1200px] mx-auto px-10 py-4 flex items-center justify-between">
-          <a href="/">
+          <Link to="/">
             <img src={WordmarkBlack} className="h-8 md:h-10" alt="Archon Logo" />
-          </a>
+          </Link>
           <div className="flex items-center gap-10">
             <Button className="font-['Futura']" url={NOTION_URL}>Get started now</Button>
           </div>
