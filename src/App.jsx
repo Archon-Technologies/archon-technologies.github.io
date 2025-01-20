@@ -1,17 +1,13 @@
 import React from "react";
 import { Link } from "react-router-dom";
-// import { Alert32Regular, Apps32Regular, AppsList24Regular, ContractUpRight32Regular, Door28Regular, Key32Regular, LockClosed32Regular, PeopleTeam32Regular, PlugConnected32Regular, Sparkle32Regular } from "@fluentui/react-icons"
-// import Arch from "./assets/arch.svg"
-import Archon from "./assets/archon.svg"
-import Capitol from "./assets/capitol-render.png"
-import Icon from "./assets/icon.svg"
-import WordmarkBlack from "./assets/wordmark-black.svg"
-import Wordmark from "./assets/wordmark.svg"
-import Statelogo from "./assets/statelogo.png"
-import Nistlogo from "./assets/nistlogo.png"
-import Georgialogo from "./assets/georgialogo.png"
-import Button from "./Button"
-import ProductChip from "./ProductChip"
+import Archon from "./assets/archon.svg";
+import Capitol from "./assets/capitol-render.png";
+import Georgialogo from "./assets/georgialogo.png";
+import Icon from "./assets/icon.svg";
+import Nistlogo from "./assets/nistlogo.png";
+import Statelogo from "./assets/statelogo.png";
+import WordmarkBlack from "./assets/wordmark-black.svg";
+import Button from "./Button";
 
 const NOTION_URL = "https://archontechnologies.notion.site/17a00c5fa47f80a7aee0c10e961f30dd";
 
@@ -23,7 +19,7 @@ function App() {
       <nav className="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur-lg z-50 border-b border-gray-100">
         <div className="max-w-[1200px] mx-auto px-4 md:px-10 py-4 flex items-center justify-between">
           <div className="flex items-center gap-4 md:gap-10 w-full">
-            <img src={WordmarkBlack} className="h-8 md:h-10" alt="Archon Logo" />
+            <img src={WordmarkBlack} className="h-8 md:h-10 stroke-gray-900" alt="Archon Logo" />
             <div className="flex-grow flex justify-center">
               <Link to="/why-archon" className="font-medium text-gray-600 font-['Futura'] hover:text-black transition-colors whitespace-nowrap">
                 Why Archon?
@@ -106,7 +102,7 @@ function App() {
           <p className="max-w-[600px] mb-4 mx-auto text-center">
             We allow you to own the ATO for your end product—unlike other solutions which rely on significant change request (SCR) authority to accelerate the FedRAMP timeline. Archon's model prevents vendor lock-in, expensive recurring platform fees, and encourages competitors to follow suit.
           </p>
-          
+
           <div className="w-[100%] mx-auto mt-8 rounded-xl bg-gradient-to-br from-gray-900 to-gray-800 p-8 md:p-20">
             <div className="flex items-center justify-between md:gap-20 gap-8 flex-col md:flex-row">
               <div className="w-full md:w-1/2">
@@ -150,21 +146,21 @@ function App() {
       {/* Footer with art deco–inspired golden lines */}
       <section className="bg-gray-900 text-white">
         <div className="max-w-[1200px] mx-auto p-10 w-screen">
-        {/* Art deco golden lines */}
-        <div className="flex justify-center items-center">
+          {/* Art deco golden lines */}
+          <div className="flex justify-center items-center">
             <div className="h-[2px] w-1/4 bg-[#B8860B]" />
             <div className="mx-4 w-6 h-6 border-2 border-[#B8860B] rotate-45" />
             <div className="h-[2px] w-1/4 bg-[#B8860B]" />
           </div>
-          
+
           <div className="md:flex justify-between p-3 items-center">
             <div className="flex items-center">
               <img src={Archon} alt="Archon Logo" className="h-16 mr-8 float-right brightness-100" />
               <div className="flex flex-col">
 
-            <p className="text-left text-gray-300 max-w-2xl">
-              We're on a mission to reshape the way the government uses software.
-            </p>
+                <p className="text-left text-gray-300 max-w-2xl">
+                  We're on a mission to reshape the way the government uses software.
+                </p>
                 <p className="text-left text-gray-500">© 2025 Archon Technologies</p>
               </div>
             </div>
