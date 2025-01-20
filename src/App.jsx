@@ -25,7 +25,7 @@ function App() {
             <img src={WordmarkBlack} className="h-14" />
             <p className="font-bold text-6xl">Get FedRAMP<br className="md:block hidden" /> in months</p>
             <p className="font text-3l">Our software platform integrates to your<br className="md:block hidden" /> codebase and automates the FedRAMP process.</p>
-            <Button className={"mt-2 hover:bg-[#8f8f8f] hover:text-white"} url={NOTION_URL}>Get started now</Button>
+            <Button className={"mt-2"} url={NOTION_URL}>Get started now</Button>
           </div>
           <div className="absolute -z-10 md:-right-24 -right-[200px] md:top-0 top-16 h-full flex items-center">
             <img src={Capitol} className="aspect-auto md:h-[450px] h-[300px] md:opacity-100 opacity-40 object-contain" />
@@ -121,7 +121,7 @@ function App() {
           <div className="space-y-5 flex flex-col items-center">
             <p className="text-5xl font-bold text-center">&gt;Inspire America&apos;s Future</p>
             <p className="text-center">Improve government efficiency and access a new market by bringing new technology to our nation.</p>
-            <Button className={"mt-2 bg-[#1f1f1f] hover:bg-gray-700"} url={NOTION_URL}>Get started now</Button>
+            <Button className={"mt-2"} url={NOTION_URL}>Get started now</Button>
           </div>
         </div>
       </section>
