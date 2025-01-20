@@ -6,15 +6,32 @@ const Button = ({ children, className, url }) => {
     const handleClick = () => {
         // Track the button click event
         if (window.gtag) {
-            window.gtag('event', 'click', {
-                'event_category': 'button',
-                'event_label': children?.toString() || 'Button Click',
-                'value': url
+            // Track the page view
+            window.gtag('event', 'page_view', {
+                page_title: 'Get Started Conversion',
+                page_location: 'archon.inc/get-started',
+                page_path: '/get-started'
             });
+
+            // Track the conversion event
+            window.gtag('event', 'conversion', {
+                'event_category': 'engagement',
+                'event_label': 'Get Started Click',
+                'value': 1
+            });
+
+            // Small delay to ensure tracking is sent before redirect
+            setTimeout(() => {
+                if (url) {
+                    window.open(url, '_blank');
+                }
+            }, 100);
+        } else {
+            // If gtag isn't available, just open the URL
+            if (url) {
+                window.open(url, '_blank');
+            }
         }
-        // Open the URL
-        if (!url) return;
-        window.open(url, '_blank');
     }
 
     return (
