@@ -18,8 +18,8 @@ const ComparisonItem = ({ text, archon = true }) => (
 
 function WhyArchon() {
   const shuffleRef = useRef(null);
-  const [currentText, setCurrentText] = useState('winners.');
-  const texts = ['winners.', 'partnerships.'];
+  const [currentText, setCurrentText] = useState('partnerships.');
+  const texts = ['partnerships.', 'winners.'];
 
   useEffect(() => {
     let currentIndex = 0;
@@ -75,6 +75,12 @@ function WhyArchon() {
           </div>
         </div>
 
+        {/* Year-by-Year Summary */}
+        <div className="mt-10 mb-10">
+          <p className="text-3xl text-[#B8860B] mt-3 text-center"><b>Archon partners save $1M+ in the first year, and $230K+ annually in following years.</b></p>
+        </div>
+
+
         {/* Automated Solutions Comparison */}
         <div className="mt-12">
           <div className="max-w-5xl">
@@ -83,18 +89,19 @@ function WhyArchon() {
             </h2>
             <p className="text-gray-600 text-lg">
             While other platforms use inherited ATOs to offer faster market entry (3-4 months) and lower upfront costs, you cannot switch platforms as an inheritor without losing your FedRAMP status. 
-            These companies charge minimal onboarding fees but charge high platform fees ($500K+) afterwards, since you're not allowed to switch providers. Archon's higher initial investment becomes more cost-effective after 14 months and lets you keep your FedRAMP status regardless of platform changes.
+            These companies charge low onboarding fees but charge high platform fees afterwards, since you're not allowed to switch providers. Archon's higher initial investment becomes more cost-effective after 14 months, making Archon the preferred choice for anyone with a long-term contract with the government. 
             </p>
           </div>
         </div>
 
+
         {/* Timeline */}
         <div className="relative mt-12">
         <h2 className="text-4xl font-bold text-gray-900 mb-4">
-              Hidden FedRAMP Moderate Costs:
+              FedRAMP Moderate Costs:
             </h2>
           <div className="timeline-scroll">
-            <div className="flex gap-6 relative py-200 px-4">
+            <div className="flex gap-6 relative py-200 px-4 mb-12">
               {/* Gap Assessment */}
               <div className="timeline-item">
                 <p className="text-sm font-medium text-center mb-3">Gap Assessment</p>
@@ -185,43 +192,6 @@ function WhyArchon() {
               </div>
             </div>
           </div>
-        </div>
-
-        {/* Year-by-Year Summary */}
-        <div className="mt-10">
-          <h3 className="text-2xl font-bold mb-4 text-center">Total Cost Comparison</h3>
-          <div className="space-y-4 flex flex-col items-center">
-            <div className="flex flex-col md:flex-row items-center gap-4 w-full max-w-3xl">
-              <div className="w-full md:w-20 text-center md:text-right">
-                <h4 className="text-xl font-bold">Year 1</h4>
-              </div>
-              <div className="flex items-baseline gap-2 w-full md:w-48 justify-center md:justify-start">
-                <span className="text-gray-500 font-medium">Them</span>
-                <span className="text-2xl font-bold text-gray-500">$1.3M</span>
-              </div>
-              <div className="flex items-baseline gap-2 w-full md:w-48 justify-center md:justify-start">
-                <span className="text-gray-500 font-medium">Us</span>
-                <span className="text-2xl font-bold text-gray-500">$290K</span>
-              </div>
-              <div className="text-gray-500 text-2xl text-center md:text-left"><b>Save $1M Y1</b></div>
-            </div>
-
-            <div className="flex flex-col md:flex-row items-center gap-4 w-full max-w-3xl">
-              <div className="w-full md:w-20 text-center md:text-right">
-                <h4 className="text-xl font-bold">Year 2+</h4>
-              </div>
-              <div className="flex items-baseline gap-2 w-full md:w-48 justify-center md:justify-start">
-                <span className="text-gray-500 font-medium">Them</span>
-                <span className="text-2xl font-bold text-gray-500">$550K/yr</span>
-              </div>
-              <div className="flex items-baseline gap-2 w-full md:w-48 justify-center md:justify-start">
-                <span className="text-gray-500 font-medium">Us</span>
-                <span className="text-2xl font-bold text-gray-500">$320K/yr</span>
-              </div>
-              <div className="text-gray-500 text-2xl text-center md:text-left"><b>Save $230K/yr Y2+</b></div>
-            </div>
-          </div>
-          <p className="text-3xl text-[#B8860B] mt-3 text-center"><b>Archon partners save $1M+ in the first year, and $230K+ annually in following years.</b></p>
         </div>
       </div>
 
