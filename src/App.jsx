@@ -35,7 +35,7 @@ function App() {
       <div className="max-w-[1200px] mx-auto p-10 w-screen pt-32">
         <section className="flex items-center md:h-[500px] h-[400px] justify-between relative">
           <div className="space-y-6">
-            <p className="font-bold text-6xl text-gray-900">Get FedRAMP<br className="md:block hidden" /> compliant in months</p>
+            <p className="font-bold text-6xl text-gray-900">Get FedRAMP.<br className="md:block hidden" /> Sell to government.<br className="md:block hidden" />In <i>Months.</i> </p>
             <p className="font text-3l">Our software platform directly integrates to your<br className="md:block hidden" /> codebase and automates the FedRAMP process.</p>
             <Button className="mt-2 bg-gray-200 hover:bg-gray-400 transition-colors font-['Futura']" url={NOTION_URL}>Get started now</Button>
           </div>
@@ -100,7 +100,7 @@ function App() {
         <section id="why-archon" className="my-8">
           <p className="text-5xl font-bold mb-4 text-center text-gray-900">Own your ATO.</p>
           <p className="max-w-[600px] mb-4 mx-auto text-center">
-            We allow you to own the ATO for your end product—unlike other solutions which rely on significant change request (SCR) authority to accelerate the FedRAMP timeline. Archon's model prevents vendor lock-in, expensive recurring platform fees, and encourages competitors to follow suit.
+            We allow you to own the ATO for your end product—unlike other solutions which rely on significant change request (SCR) authority to accelerate the FedRAMP timeline. Archon's model prevents vendor lock-in and expensive recurring platform fees.
           </p>
 
           <div className="w-[100%] mx-auto mt-8 rounded-xl bg-gradient-to-br from-gray-900 to-gray-800 p-8 md:p-20">
