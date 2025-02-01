@@ -53,16 +53,23 @@ function HowItWorks() {
   return (
     <>
       <nav className="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur-lg z-50 border-b border-gray-100">
-        <div className="max-w-[1200px] mx-auto px-10 py-4 flex items-center justify-between">
-          <Link to="/">
-            <img src={WordmarkBlack} className="h-8 md:h-10" alt="Archon Logo" />
+        <div className="max-w-[1200px] mx-auto px-4 md:px-10 py-4 flex items-center">
+          <Link to="/" className="flex-shrink-0">
+            <img src={WordmarkBlack} className="h-7 md:h-10" alt="Archon Logo" />
           </Link>
-          <div className="flex-1 flex justify-center">
-            <Link to="/why-archon" className="text-gray-600 hover:text-gray-900 transition-colors font-['Futura']">
+          <div className="hidden md:flex flex-1 justify-center">
+            <Link to="/why-archon" className="text-gray-600 hover:text-gray-900 transition-colors">
               Why Archon?
             </Link>
           </div>
-          <Button className="font-['Futura']" url={NOTION_URL}>Get started now</Button>
+          <div className="flex items-center gap-4 ml-auto">
+            <Link to="/why-archon" className="md:hidden text-sm text-gray-600 hover:text-gray-900 transition-colors">
+              Why Archon?
+            </Link>
+            <Button className="font-['Futura'] text-sm md:text-base px-3 md:px-4" url={NOTION_URL}>
+              Get started
+            </Button>
+          </div>
         </div>
       </nav>
 
@@ -79,85 +86,85 @@ function HowItWorks() {
 
         <div className={`relative max-w-3xl mx-auto transition-opacity duration-1000 ${showTimeline ? 'opacity-100' : 'opacity-0'}`}>
           {/* Timeline line */}
-          <div className="absolute left-[28px] top-0 bottom-0 w-1 bg-gradient-to-b from-gray-900 to-gray-900"></div>
+          <div className="absolute left-[20px] md:left-[28px] top-0 bottom-0 w-1 bg-gradient-to-b from-gray-900 to-gray-900"></div>
 
           {/* Timeline items */}
-          <div className="space-y-20 ">
-            <div className="relative flex gap-12">
+          <div className="space-y-12 md:space-y-20">
+            <div className="relative flex gap-4 md:gap-12">
               <div className="flex-shrink-0">
                 <div className="w-14 h-14 bg-gradient-to-br from-[rgb(18,24,38)] to-[rgb(42,56,77)] rounded-full flex items-center justify-center border-4 border-white shadow-lg z-10 relative">
                   <span className="text-xl font-bold text-white">01</span>
                 </div>
               </div>
-              <div className="flex-grow bg-white rounded-xl p-8 shadow-lg border border-gray-100">
-                <h2 className="text-2xl font-bold mb-4">Gap Assessment</h2>
-                <p className="text-lg text-gray-600 font-semibold mb-2">Archon: Saves $40K</p>
-                <p className="text-gray-600">Details: Archon completely eliminates the need for a gap assessment.</p>
+              <div className="flex-grow bg-white rounded-xl p-6 md:p-8 shadow-lg border border-gray-100">
+                <h2 className="text-xl md:text-2xl font-bold mb-3 md:mb-4">Gap Assessment</h2>
+                <p className="text-base md:text-lg text-gray-600 font-semibold mb-2">Archon: Saves $40K</p>
+                <p className="text-base md:text-lg text-gray-600">Details: Archon completely eliminates the need for a gap assessment.</p>
               </div>
             </div>
 
-            <div className="relative flex gap-12">
+            <div className="relative flex gap-4 md:gap-12">
               <div className="flex-shrink-0">
                 <div className="w-14 h-14 bg-gradient-to-br from-[rgb(18,24,38)] to-[rgb(70,85,105)] rounded-full flex items-center justify-center border-4 border-white shadow-lg z-10 relative">
                   <span className="text-xl font-bold text-white">02</span>
                 </div>
               </div>
-              <div className="flex-grow bg-white rounded-xl p-8 shadow-lg border border-gray-100">
-                <h2 className="text-2xl font-bold mb-4">Implement Security Requirements</h2>
-                <p className="text-lg text-gray-600 font-semibold mb-2">Archon: Saves $500K, 8 months</p>
-                <p className="text-gray-600">Details: Archon's SDK cuts this step down to 1 week. This step is where you implement the NIST 800-53 controls.</p>
+              <div className="flex-grow bg-white rounded-xl p-6 md:p-8 shadow-lg border border-gray-100">
+                <h2 className="text-xl md:text-2xl font-bold mb-3 md:mb-4">Implement Security Requirements</h2>
+                <p className="text-base md:text-lg text-gray-600 font-semibold mb-2">Archon: Saves $500K, 8 months</p>
+                <p className="text-base md:text-lg text-gray-600">Details: Archon's SDK cuts this step down to 1 week. This step is where you implement the NIST 800-53 controls.</p>
               </div>
             </div>
 
-            <div className="relative flex gap-12">
+            <div className="relative flex gap-4 md:gap-12">
               <div className="flex-shrink-0">
                 <div className="w-14 h-14 bg-gradient-to-br from-[rgb(18,24,38)] to-[rgb(90,110,130)] rounded-full flex items-center justify-center border-4 border-white shadow-lg z-10 relative">
                   <span className="text-xl font-bold text-white">03</span>
                 </div>
               </div>
-              <div className="flex-grow bg-white rounded-xl p-8 shadow-lg border border-gray-100">
-                <h2 className="text-2xl font-bold mb-4">Prep the System Security Plan (SSP)</h2>
-                <p className="text-lg text-gray-600 font-semibold mb-2">Archon: Saves $400K, 3 months</p>
-                <p className="text-gray-600">Details: Archon's policy tools cut this step down to 1 month. The SSP is an ~800 page document that explains how you implemented the NIST controls. A single mistake in this step can set your project timeline back by 3-6 months.</p>
+              <div className="flex-grow bg-white rounded-xl p-6 md:p-8 shadow-lg border border-gray-100">
+                <h2 className="text-xl md:text-2xl font-bold mb-3 md:mb-4">Prep the System Security Plan (SSP)</h2>
+                <p className="text-base md:text-lg text-gray-600 font-semibold mb-2">Archon: Saves $400K, 3 months</p>
+                <p className="text-base md:text-lg text-gray-600">Details: Archon's policy tools cut this step down to 1 month. The SSP is an ~800 page document that explains how you implemented the NIST controls. A single mistake in this step can set your project timeline back by 3-6 months.</p>
               </div>
             </div>
 
-            <div className="relative flex gap-12">
+            <div className="relative flex gap-4 md:gap-12">
               <div className="flex-shrink-0">
                 <div className="w-14 h-14 bg-gradient-to-br from-[rgb(18,24,38)] to-[rgb(110,130,150)] rounded-full flex items-center justify-center border-4 border-white shadow-lg z-10 relative">
                   <span className="text-xl font-bold text-white">04</span>
                 </div>
               </div>
-              <div className="flex-grow bg-white rounded-xl p-8 shadow-lg border border-gray-100">
-                <h2 className="text-2xl font-bold mb-4">Get Audited</h2>
-                <p className="text-lg text-gray-600 font-semibold mb-2">Archon: Saves $50K</p>
-                <p className="text-gray-600">Details: A government-certified 3rd party auditor assesses your security package, and prepares a Security Assessment Report (SAR). This step takes 2-3 months.</p>
+              <div className="flex-grow bg-white rounded-xl p-6 md:p-8 shadow-lg border border-gray-100">
+                <h2 className="text-xl md:text-2xl font-bold mb-3 md:mb-4">Get Audited</h2>
+                <p className="text-base md:text-lg text-gray-600 font-semibold mb-2">Archon: Saves $50K</p>
+                <p className="text-base md:text-lg text-gray-600">Details: A government-certified 3rd party auditor assesses your security package, and prepares a Security Assessment Report (SAR). This step takes 2-3 months.</p>
               </div>
             </div>
 
-            <div className="relative flex gap-12">
+            <div className="relative flex gap-4 md:gap-12">
               <div className="flex-shrink-0">
                 <div className="w-14 h-14 bg-gradient-to-br from-[rgb(18,24,38)] to-[rgb(130,150,170)] rounded-full flex items-center justify-center border-4 border-white shadow-lg z-10 relative">
                   <span className="text-xl font-bold text-white">05</span>
                 </div>
               </div>
-              <div className="flex-grow bg-white rounded-xl p-8 shadow-lg border border-gray-100">
-                <h2 className="text-2xl font-bold mb-4">Send Audit Report to FedRAMP Office</h2>
-                <p className="text-lg text-gray-600 font-semibold mb-2">Final Step</p>
-                <p className="text-gray-600">Details: The FedRAMP Project Management Office reviews the SAR, and checks the requirements one more time, before issuing a favorable determination.</p>
+              <div className="flex-grow bg-white rounded-xl p-6 md:p-8 shadow-lg border border-gray-100">
+                <h2 className="text-xl md:text-2xl font-bold mb-3 md:mb-4">Send Audit Report to FedRAMP Office</h2>
+                <p className="text-base md:text-lg text-gray-600 font-semibold mb-2">Final Step</p>
+                <p className="text-base md:text-lg text-gray-600">Details: The FedRAMP Project Management Office reviews the SAR, and checks the requirements one more time, before issuing a favorable determination.</p>
               </div>
             </div>
 
-            <div className="relative flex gap-12">
+            <div className="relative flex gap-4 md:gap-12">
               <div className="flex-shrink-0">
                 <div className="w-14 h-14 bg-gradient-to-br from-[rgb(18,24,38)] to-[rgb(130,150,170)] rounded-full flex items-center justify-center border-4 border-white shadow-lg z-10 relative">
                   <span className="text-xl font-bold text-white">06</span>
                 </div>
               </div>
-              <div className="flex-grow bg-white rounded-xl p-8 shadow-lg border border-gray-100">
-                <h2 className="text-2xl font-bold mb-4">Continuous Monitoring</h2>
-                <p className="text-lg text-gray-600 font-semibold mb-2">Post-Accreditation</p>
-                <p className="text-gray-600">Details: Once FedRAMP accredited, you are expected to prepare regular Plan of Action & Milestone (POA&M) reports, and continuously monitor your system. Archon's platform includes both of these services for free.</p>
+              <div className="flex-grow bg-white rounded-xl p-6 md:p-8 shadow-lg border border-gray-100">
+                <h2 className="text-xl md:text-2xl font-bold mb-3 md:mb-4">Continuous Monitoring</h2>
+                <p className="text-base md:text-lg text-gray-600 font-semibold mb-2">Post-Accreditation</p>
+                <p className="text-base md:text-lg text-gray-600">Details: Once FedRAMP accredited, you are expected to prepare regular Plan of Action & Milestone (POA&M) reports, and continuously monitor your system. Archon's platform includes both of these services for free.</p>
               </div>
             </div>
 

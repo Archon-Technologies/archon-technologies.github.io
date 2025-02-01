@@ -18,12 +18,14 @@ function App() {
   return (
     <>
       <nav className="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur-lg z-50 border-b border-gray-100">
-        <div className="max-w-[1200px] mx-auto px-10 py-4 flex items-center justify-between">
+        <div className="max-w-[1200px] mx-auto px-4 md:px-10 py-4 flex items-center justify-between">
           <Link to="/">
-            <img src={WordmarkBlack} className="h-8 md:h-10" alt="Archon Logo" />
+            <img src={WordmarkBlack} className="h-7 md:h-10" alt="Archon Logo" />
           </Link>
-          <div className="flex items-center gap-10">
-            <Button className="font-['Futura']" url={NOTION_URL}>Get started now</Button>
+          <div className="flex items-center gap-4">
+            <Button className="font-['Futura'] text-sm md:text-base px-3 md:px-4" url={NOTION_URL}>
+              Get started
+            </Button>
           </div>
         </div>
       </nav>
@@ -47,13 +49,13 @@ function App() {
             compliance (called FedRAMP) so you don't have to.
           </p>
 
-          <div className="flex gap-4">
+          <div className="flex gap-2 md:gap-4">
             <Link to="/how-it-works">
-              <Button>
+              <Button className="text-sm md:text-base px-3 py-1.5 md:px-4 md:py-2">
                 How does it work?
               </Button>
             </Link>
-            <Button url={NOTION_URL}>
+            <Button url={NOTION_URL} className="text-sm md:text-base px-3 py-1.5 md:px-4 md:py-2">
               Get started
             </Button>
           </div>
@@ -102,7 +104,7 @@ function App() {
 
           <div className="relative max-w-4xl">
             {/* Timeline line */}
-            <div className="absolute left-9 top-0 bottom-0 w-0.5 bg-gray-200"></div>
+            <div className="absolute left-[28px] md:left-10 top-0 bottom-0 w-0.5 bg-gray-200"></div>
 
             {/* Timeline items */}
             <div className="space-y-12">
