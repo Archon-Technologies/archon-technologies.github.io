@@ -19,11 +19,20 @@ function App() {
     <>
       <nav className="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur-lg z-50 border-b border-gray-100">
         <div className="max-w-[1200px] mx-auto px-4 md:px-10 py-4 flex items-center justify-between">
-          <Link to="/">
+          <Link to="/" className="flex-shrink-0">
             <img src={WordmarkBlack} className="h-7 md:h-10" alt="Archon Logo" />
           </Link>
           <div className="flex items-center gap-4">
-            <Button className="font-['Futura'] text-sm md:text-base px-3 md:px-4" url={NOTION_URL}>
+            <div className="flex items-center gap-4">
+              <Link to="/how-it-works" className="text-sm md:text-base text-gray-600 hover:text-gray-900 hover:border-b-2 hover:border-gray-900 transition-all">
+                How Archon Works
+              </Link>
+              <a href="https://archon.inc/docs" target="_blank" rel="noopener noreferrer" 
+                 className="text-sm md:text-base text-gray-600 hover:text-gray-900 hover:border-b-2 hover:border-gray-900 transition-all">
+                Docs
+              </a>
+            </div>
+            <Button className="text-sm md:text-base px-2 md:px-4 whitespace-nowrap" url={NOTION_URL}>
               Get started
             </Button>
           </div>
@@ -72,7 +81,7 @@ function App() {
                 <span className="text-5xl font-bold">1</span>
                 <span className="text-gray-400 line-through mb-2">11 months</span>
               </div>
-              <p className="text-gray-700">month to integrate<br /> and prep for your audit</p>
+              <p className="text-gray-700">to integrate<br /> and prep for your audit</p>
             </div>
 
             <div className="bg-white/80 p-8 rounded-xl flex-1">
@@ -108,16 +117,6 @@ function App() {
 
             {/* Timeline items */}
             <div className="space-y-12">
-              <div className="relative flex items-start gap-8">
-                <div className="flex-shrink-0 w-20 h-20 bg-gradient-to-br from-[rgb(18,24,38)] to-[rgb(42,56,77)] rounded-full flex items-center justify-center border-4 border-white shadow-md z-10">
-                  <span className="text-3xl font-bold text-white">1</span>
-                </div>
-                <div className="flex-grow pt-3">
-                  <h3 className="text-2xl font-semibold mb-2">Integrate our SDK</h3>
-                  <p className="text-gray-600">Use Archon's SDK to integrate your codebase to our platform in less than a week.</p>
-                </div>
-              </div>
-
               <div className="relative flex items-start gap-8">
                 <div className="flex-shrink-0 w-20 h-20 bg-gradient-to-br from-[rgb(18,24,38)] to-[rgb(70,85,105)] rounded-full flex items-center justify-center border-4 border-white shadow-md z-10">
                   <span className="text-3xl font-bold text-white">2</span>
@@ -184,7 +183,7 @@ function App() {
             <p className="text-center text-gray-300 max-w-2xl">
               Improve government efficiency and contribute the latest innovations to our nation.
             </p>
-            <Button className="font-['Futura'] bg-[#B8860B] hover:bg-[#8B6914] transition-colors" url={NOTION_URL}>
+            <Button className="bg-[#B8860B] hover:bg-[#8B6914] transition-colors" url={NOTION_URL}>
               Get started now
             </Button>
           </div>

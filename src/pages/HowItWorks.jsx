@@ -8,83 +8,46 @@ import { shuffle } from 'txt-shuffle';
 const NOTION_URL = "https://archontechnologies.notion.site/17a00c5fa47f80a7aee0c10e961f30dd";
 
 function HowItWorks() {
-  const [headerText, setHeaderText] = useState('');
-  const [subText, setSubText] = useState('');
-  const [showBluf, setShowBluf] = useState(false);
-  const [showTimeline, setShowTimeline] = useState(false);
+  const [showContent, setShowContent] = useState(false);
 
   useEffect(() => {
-    const animateText = async () => {
-      // Start with empty strings
-      setHeaderText('');
-      setSubText('');
-      setShowBluf(false);
-      setShowTimeline(false);
-
-      // Animate both texts simultaneously
-      await Promise.all([
-        shuffle({
-          text: 'FedRAMP, broken down:',
-          duration: 1.2,
-          fps: 100,
-          startText: '',
-          onUpdate: (output) => setHeaderText(output)
-        }),
-        shuffle({
-          text: 'So you want to sell to government. What do you do?',
-          duration: 1.2,
-          fps: 100,
-          startText: '',
-          onUpdate: (output) => setSubText(output)
-        })
-      ]);
-
-      // Wait a moment before fading in the rest
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      
-      // Fade in BLUF and timeline
-      setShowBluf(true);
-      setShowTimeline(true);
-    };
-
-    animateText();
+    setShowContent(true);
   }, []);
 
   return (
     <>
       <nav className="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur-lg z-50 border-b border-gray-100">
-        <div className="max-w-[1200px] mx-auto px-4 md:px-10 py-4 flex items-center">
+        <div className="max-w-[1200px] mx-auto px-4 md:px-10 py-4 flex items-center justify-between">
           <Link to="/" className="flex-shrink-0">
             <img src={WordmarkBlack} className="h-7 md:h-10" alt="Archon Logo" />
           </Link>
-          <div className="hidden md:flex flex-1 justify-center">
-            <Link to="/why-archon" className="text-gray-600 hover:text-gray-900 transition-colors">
-              Why Archon?
-            </Link>
-          </div>
-          <div className="flex items-center gap-4 ml-auto">
-            <Link to="/why-archon" className="md:hidden text-sm text-gray-600 hover:text-gray-900 transition-colors">
-              Why Archon?
-            </Link>
-            <Button className="font-['Futura'] text-sm md:text-base px-3 md:px-4" url={NOTION_URL}>
+          <div className="flex items-center gap-4">
+            <div className="flex items-center gap-4">
+              <Link to="/how-it-works" className="text-sm md:text-base text-gray-900 border-b-2 border-gray-900">
+                How Archon Works
+              </Link>
+              <a href="https://archon.inc/docs" target="_blank" rel="noopener noreferrer" 
+                 className="text-sm md:text-base text-gray-600 hover:text-gray-900 hover:border-b-2 hover:border-gray-900 transition-all">
+                Docs
+              </a>
+            </div>
+            <Button className="text-sm md:text-base px-2 md:px-4 whitespace-nowrap" url={NOTION_URL}>
               Get started
             </Button>
           </div>
         </div>
       </nav>
 
-      <div className="max-w-[1200px] mx-auto p-10 pt-32">
-        <h1 className="text-5xl font-bold mb-8">{headerText}</h1>
-        <p className="text-xl mb-8">{subText}</p>
+      <div className={`max-w-[1200px] mx-auto p-10 pt-32 transition-opacity duration-500 ${showContent ? 'opacity-100' : 'opacity-0'}`}>
+        <h1 className="text-5xl font-bold mb-8">FedRAMP, broken down:</h1>
+        <p className="text-xl mb-8">So you want to sell to government. What do you do?</p>
         
-        <div className={`transition-opacity duration-1000 ${showBluf ? 'opacity-100' : 'opacity-0'}`}>
-          <p className="text-xl mb-12">
-            <span className="font-bold">BLUF:</span> To sell software to government, you need FedRAMP accreditation (kind of like SOC 2). FedRAMP is a government-wide security standard that typically costs ~$1.4M and takes 16-18 months at the moderate level.<br/>
-            <span className="font-bold text-[#B8860B]">Archon cuts the accreditation timeline by $1M+ and 10 months.</span>
-          </p>
-        </div>
+        <p className="text-xl mb-12">
+          <span className="font-bold">BLUF:</span> To sell software to government, you need FedRAMP accreditation (kind of like SOC 2). FedRAMP is a government-wide security standard that typically costs ~$1.4M and takes 16-18 months at the moderate level.<br/>
+          <span className="font-bold text-[#B8860B]">Archon cuts the accreditation timeline by $1M+ and 10 months.</span>
+        </p>
 
-        <div className={`relative max-w-3xl mx-auto transition-opacity duration-1000 ${showTimeline ? 'opacity-100' : 'opacity-0'}`}>
+        <div className="relative max-w-3xl mx-auto">
           {/* Timeline line */}
           <div className="absolute left-[20px] md:left-[28px] top-0 bottom-0 w-1 bg-gradient-to-b from-gray-900 to-gray-900"></div>
 
@@ -183,7 +146,7 @@ function HowItWorks() {
             <p className="text-center text-gray-300 max-w-2xl">
               Improve government efficiency and contribute the latest innovations to our nation.
             </p>
-            <Button className="font-['Futura'] bg-[#B8860B] hover:bg-[#8B6914] transition-colors" url={NOTION_URL}>
+            <Button className="bg-[#B8860B] hover:bg-[#8B6914] transition-colors" url={NOTION_URL}>
               Get started now
             </Button>
           </div>

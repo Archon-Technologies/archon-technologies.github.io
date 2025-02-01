@@ -54,7 +54,7 @@ function WhyArchon() {
             <Link to="/how-it-works" className="md:hidden text-sm text-gray-600 hover:text-gray-900 transition-colors">
               How Archon Works
             </Link>
-            <Button className="font-['Futura'] text-sm md:text-base px-3 md:px-4" url={NOTION_URL}>
+            <Button className="text-sm md:text-base px-3 md:px-4" url={NOTION_URL}>
               Get started
             </Button>
           </div>
@@ -216,7 +216,7 @@ function WhyArchon() {
               <p className="text-5xl font-bold text-center font-['Futura'] tracking-wider">
                 <span className="text-[#B8860B]">&gt;</span>Inspire American Innovation
               </p>
-              <Button className="font-['Futura'] bg-[#B8860B] hover:bg-[#8B6914] transition-colors" url={NOTION_URL}>
+              <Button className="bg-[#B8860B] hover:bg-[#8B6914] transition-colors" url={NOTION_URL}>
                 Get started now
               </Button>
             </div>
