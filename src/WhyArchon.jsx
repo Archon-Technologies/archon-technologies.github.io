@@ -45,9 +45,12 @@ function WhyArchon() {
           <Link to="/">
             <img src={WordmarkBlack} className="h-8 md:h-10" alt="Archon Logo" />
           </Link>
-          <div className="flex items-center gap-10">
-            <Button className="font-['Futura']" url={NOTION_URL}>Get started now</Button>
+          <div className="flex-1 flex justify-center">
+            <Link to="/how-it-works" className="text-gray-600 hover:text-gray-900 transition-colors font-['Futura']">
+              What's FedRAMP?
+            </Link>
           </div>
+          <Button className="font-['Futura']" url={NOTION_URL}>Get started now</Button>
         </div>
       </nav>
 
@@ -63,15 +66,17 @@ function WhyArchon() {
           <div className="space-y-6">
             <h2 className="text-2xl font-bold text-gray-700 mb-8">Competitors</h2>
             <ComparisonItem text="Long integration times (3-12 months)" archon={false} />
-            <ComparisonItem text="Inherited ATO and SCR process prevents platform switching." archon={false} />
+            <ComparisonItem text="Inherited ATO and SCR process prevents platform switching" archon={false} />
+            <ComparisonItem text="Can only support certain tech stacks" archon={false} />
             <ComparisonItem text="Manual security control implementation" archon={false} />
           </div>
           
           <div className="space-y-6">
             <h2 className="text-2xl font-bold text-gray-900 mb-8">Archon</h2>
-            <ComparisonItem text="Quick integration (1 week)" archon={true} />
-            <ComparisonItem text="We never take ownership of your product." archon={true} />
-            <ComparisonItem text="Automated security controls + white-glove experience" archon={true} />
+            <ComparisonItem text="Quick onboarding (1 month)" archon={true} />
+            <ComparisonItem text="We never take ownership of your product" archon={true} />
+            <ComparisonItem text="Flexible platform" archon={true} />
+            <ComparisonItem text="Automated security controls" archon={true} />
           </div>
         </div>
 
@@ -82,7 +87,7 @@ function WhyArchon() {
 
 
         {/* Automated Solutions Comparison */}
-        <div className="mt-12">
+        {/* <div className="mt-12">
           <div className="max-w-5xl">
             <h2 className="text-4xl font-bold text-gray-900 mb-4">
               Why Archon over other automated solutions?
@@ -92,18 +97,18 @@ function WhyArchon() {
             These companies charge low onboarding fees but charge high platform fees afterwards, since you're not allowed to switch providers. Archon's higher initial investment becomes more cost-effective after 14 months, making Archon the preferred choice for anyone with a long-term contract with the government. 
             </p>
           </div>
-        </div>
+        </div> */}
 
 
         {/* Timeline */}
-        <div className="relative mt-12">
+        {/* <div className="relative mt-12">
         <h2 className="text-4xl font-bold text-gray-900 mb-4">
               FedRAMP Moderate Costs:
             </h2>
           <div className="timeline-scroll">
-            <div className="flex gap-6 relative py-200 px-4 mb-12">
+            <div className="flex gap-6 relative py-200 px-4 mb-12"> */}
               {/* Gap Assessment */}
-              <div className="timeline-item">
+              {/* <div className="timeline-item">
                 <p className="text-sm font-medium text-center mb-3">Gap Assessment</p>
                 <div className="bg-gray-800 rounded-xl p-3 shadow-md relative">
                   <div className="absolute right-0 top-1/2 transform translate-x-[150%] -translate-y-1/2 text-3xl font-bold text-[#B8860B] z-10 select-none">›</div>
@@ -118,10 +123,10 @@ function WhyArchon() {
                     </div>
                   </div>
                 </div>
-              </div>
+              </div> */}
 
               {/* Advisory Fee */}
-              <div className="timeline-item">
+              {/* <div className="timeline-item">
                 <p className="text-sm font-medium text-center mb-3">Advisory + Engineering Fee</p>
                 <div className="bg-gray-800 rounded-xl p-3 shadow-md relative">
                   <div className="absolute right-0 top-1/2 transform translate-x-[150%] -translate-y-1/2 text-3xl font-bold text-[#B8860B] z-10 select-none">›</div>
@@ -136,10 +141,10 @@ function WhyArchon() {
                     </div>
                   </div>
                 </div>
-              </div>
+              </div> */}
 
               {/* Audit Fee */}
-              <div className="timeline-item">
+              {/* <div className="timeline-item">
                 <p className="text-sm font-medium text-center mb-3">Audit Fee</p>
                 <div className="bg-gray-800 rounded-xl p-3 shadow-md relative">
                   <div className="absolute right-0 top-1/2 transform translate-x-[150%] -translate-y-1/2 text-3xl font-bold text-[#B8860B] z-10 select-none">›</div>
@@ -154,10 +159,10 @@ function WhyArchon() {
                     </div>
                   </div>
                 </div>
-              </div>
+              </div> */}
 
               {/* Annual Audit */}
-              <div className="timeline-item">
+              {/* <div className="timeline-item">
                 <p className="text-sm font-medium text-center mb-3">Annual Audit</p>
                 <div className="bg-gray-800 rounded-xl p-3 shadow-md relative">
                   <div className="absolute right-0 top-1/2 transform translate-x-[150%] -translate-y-1/2 text-3xl font-bold text-[#B8860B] z-10 select-none">›</div>
@@ -172,10 +177,10 @@ function WhyArchon() {
                     </div>
                   </div>
                 </div>
-              </div>
+              </div> */}
 
               {/* Continuous Monitoring */}
-              <div className="timeline-item">
+              {/* <div className="timeline-item">
                 <p className="text-sm font-medium text-center mb-3">Platform Fee</p>
                 <div className="bg-gray-800 rounded-xl p-3 shadow-md relative">
                   <div className="space-y-2">
@@ -192,7 +197,7 @@ function WhyArchon() {
               </div>
             </div>
           </div>
-        </div>
+        </div> */}
       </div>
 
       {/* Footer with art deco–inspired golden lines */}
