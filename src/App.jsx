@@ -117,6 +117,16 @@ function App() {
 
             {/* Timeline items */}
             <div className="space-y-12">
+            <div className="relative flex items-start gap-8">
+                <div className="flex-shrink-0 w-20 h-20 bg-gradient-to-br from-[rgb(18,24,38)] to-[rgb(70,85,105)] rounded-full flex items-center justify-center border-4 border-white shadow-md z-10">
+                  <span className="text-3xl font-bold text-white">1</span>
+                </div>
+                <div className="flex-grow pt-3">
+                  <h3 className="text-2xl font-semibold mb-2">Integrate</h3>
+                  <p className="text-gray-600">Integrate Archon's SDK into your codebase.</p>
+                </div>
+              </div>
+
               <div className="relative flex items-start gap-8">
                 <div className="flex-shrink-0 w-20 h-20 bg-gradient-to-br from-[rgb(18,24,38)] to-[rgb(70,85,105)] rounded-full flex items-center justify-center border-4 border-white shadow-md z-10">
                   <span className="text-3xl font-bold text-white">2</span>
