@@ -42,23 +42,27 @@ function App() {
       <div className="max-w-6xl mx-auto px-4 py-2 mt-24">
         {/* Header section */}
         <div className="mb-2">
-          <div className="bg-gray-100 rounded-lg px-3 py-1 inline-flex items-center gap-1">
-            <span className="text-xs text-gray-600">Backed by</span>
-            <img src={YComb} alt="Y Combinator" className="h-4" />
+          <div className="mb-2 flex justify-center">
+            <div className="bg-gray-100 rounded-lg px-4 py-1 inline-flex items-center gap-2">
+              <span className="text-sm text-gray-600">Backed by</span>
+              <img src={YComb} alt="Y Combinator" className="h-5" />
+            </div>
           </div>
-          <h1 className="flex items-center gap-[170px] text-5xl font-bold py-2">
+
+          
+          <h1 className="text-center text-6xl md:text-7xl font-bold py-2">
             <span>
               Sell your software<br />
               to government <span role="img" aria-label="US flag">🇺🇸</span>
             </span>
           </h1>
           
-          <p className="text-xl text-gray-700 mb-6">
+          <p className="text-xl text-gray-700 mb-6 text-center">
             Archon handles mandatory federal software<br />
             compliance (called FedRAMP) so you don't have to.
           </p>
 
-          <div className="flex gap-2 md:gap-4">
+          <div className="flex justify-center gap-2 md:gap-4">
             <Link to="/how-it-works">
               <Button className="text-sm md:text-base px-3 py-1.5 md:px-4 md:py-2">
                 How does it work?
@@ -72,7 +76,7 @@ function App() {
 
         {/* Feature section */}
         <div className="bg-gradient-to-br from-gray-200 to-gray-300 rounded-2xl p-8 mt-10">
-          <h2 className="text-3xl font-bold mb-4">Save 10 months and $1M with Archon's fast-track.</h2>
+          <h2 className="text-3xl font-bold mb-4 text-center">Save 10 months and $1M with Archon's fast-track.</h2>
 
           <div className="flex gap-12">
             <div className="bg-white/80 p-8 rounded-xl flex-1">
@@ -96,22 +100,22 @@ function App() {
       </div>
 
       <div className="max-w-[1200px] mx-auto p-10 py-10 w-screen">
-        <section id="why-archon" className="my-2">
-          <h2 className="text-4xl font-bold mb-2 text-gray-900">Why sell to federal?</h2>
-          <p className="text-xl text-gray-600 mb-2 max-w-2xl">
-          The government's IT purchases account for 20% of the U.S. software market. Also, "federal" isn't just limited to the U.S. government. As of January 2nd, 2024, any defense contractor or Department of Defense (DoD) funded organization seeking to utilize third-party software must ensure that all downstream vendors are also FedRAMP compliant. This recent requirement impacts SMBs' access to the $650B+ military software market.
+        <section id="why-archon" className="my-2 flex flex-col items-center">
+          <h2 className="text-4xl font-bold mb-2 text-gray-900 text-center">Why sell to federal?</h2>
+          <p className="text-xl text-gray-600 mb-2 max-w-2xl text-center">
+            The government's IT purchases account for 20% of the U.S. software market. Also, "federal" isn't just limited to the U.S. government. As of January 2nd, 2024, any defense contractor or Department of Defense (DoD) funded organization seeking to utilize third-party software must ensure that all downstream vendors are also FedRAMP compliant. This recent requirement impacts SMBs' access to the $650B+ military software market.
           </p>
         </section>
       </div>
       
       <div className="max-w-[1200px] mx-auto p-10 py-2 w-screen">
-        <section id="why-archon" className="my-2">
-          <h2 className="text-4xl font-bold mb-2 text-gray-900">Four steps to FedRAMP:</h2>
-          <p className="text-xl text-gray-600 mb-12 max-w-2xl">
-          To sell software to government, you need FedRAMP accreditation (kind of like SOC 2). FedRAMP is a government-wide cybersecurity standard.
+        <section id="why-archon" className="my-2 flex flex-col items-center">
+          <h2 className="text-4xl font-bold mb-2 text-gray-900 text-center">Four steps to FedRAMP:</h2>
+          <p className="text-xl text-gray-600 mb-12 max-w-2xl text-center">
+            To sell software to government, you need FedRAMP accreditation (kind of like SOC 2). FedRAMP is a government-wide cybersecurity standard.
           </p>
 
-          <div className="relative max-w-4xl">
+          <div className="relative max-w-4xl mx-auto">
             {/* Timeline line */}
             <div className="absolute left-[28px] md:left-10 top-0 bottom-0 w-0.5 bg-gray-200"></div>
 

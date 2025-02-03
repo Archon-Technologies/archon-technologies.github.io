@@ -39,13 +39,15 @@ function HowItWorks() {
       </nav>
 
       <div className={`max-w-[1200px] mx-auto p-10 pt-32 transition-opacity duration-500 ${showContent ? 'opacity-100' : 'opacity-0'}`}>
-        <h1 className="text-5xl font-bold mb-8">FedRAMP, broken down:</h1>
-        <p className="text-xl mb-8">So you want to sell to government. What do you do?</p>
-        
-        <p className="text-xl mb-12">
-          <span className="font-bold">BLUF:</span> To sell software to government, you need FedRAMP accreditation (kind of like SOC 2). FedRAMP is a government-wide security standard that typically costs ~$1.4M and takes 16-18 months at the moderate level.<br/>
-          <span className="font-bold text-[#B8860B]">Archon cuts the accreditation timeline by $1M+ and 10 months.</span>
-        </p>
+        <div className="text-center">
+          <h1 className="text-5xl font-bold mb-8">FedRAMP, broken down:</h1>
+          <p className="text-xl mb-8">So you want to sell to government. What do you do?</p>
+          
+          <p className="text-xl mb-12">
+            <span className="font-bold">BLUF:</span> To sell software to government, you need FedRAMP accreditation (kind of like SOC 2). FedRAMP is a government-wide security standard that typically costs ~$1.4M and takes 16-18 months at the moderate level.<br/>
+            <span className="font-bold text-[#B8860B]">Archon cuts the accreditation timeline by $1M+ and 10 months.</span>
+          </p>
+        </div>
 
         <div className="relative max-w-3xl mx-auto">
           {/* Timeline line */}
