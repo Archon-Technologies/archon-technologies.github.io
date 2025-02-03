@@ -7,6 +7,7 @@ import Icon from "./assets/icon.svg";
 import Nistlogo from "./assets/nistlogo.png";
 import Statelogo from "./assets/statelogo.png";
 import WordmarkBlack from "./assets/wordmark-black.svg";
+import YComb from "./assets/ycomb.png";
 import Button from "./Button";
 
 const NOTION_URL = "https://archontechnologies.notion.site/17a00c5fa47f80a7aee0c10e961f30dd";
@@ -18,92 +19,137 @@ function App() {
     <>
       <nav className="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur-lg z-50 border-b border-gray-100">
         <div className="max-w-[1200px] mx-auto px-4 md:px-10 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-4 md:gap-10 w-full">
-            <img src={WordmarkBlack} className="h-8 md:h-10 stroke-gray-900" alt="Archon Logo" />
-            <div className="flex-grow flex justify-center">
-              <Link to="/why-archon" className="font-medium text-gray-600 font-['Futura'] hover:text-black transition-colors whitespace-nowrap">
-                Why Archon?
+          <Link to="/" className="flex-shrink-0">
+            <img src={WordmarkBlack} className="h-7 md:h-10" alt="Archon Logo" />
+          </Link>
+          <div className="flex items-center gap-4">
+            <div className="flex items-center gap-4">
+              <Link to="/how-it-works" className="text-sm md:text-base text-gray-600 hover:text-gray-900 hover:border-b-2 hover:border-gray-900 transition-all">
+                How Archon Works
               </Link>
+              <a href="https://archon.inc/docs" target="_blank" rel="noopener noreferrer" 
+                 className="text-sm md:text-base text-gray-600 hover:text-gray-900 hover:border-b-2 hover:border-gray-900 transition-all">
+                Docs
+              </a>
             </div>
-            <div className="flex justify-end">
-              <Button url={NOTION_URL} className="font-['Futura'] text-sm md:text-base">Get started now</Button>
-            </div>
+            <Button className="text-sm md:text-base px-2 md:px-4 whitespace-nowrap" url={NOTION_URL}>
+              Get started
+            </Button>
           </div>
         </div>
       </nav>
 
-      <div className="max-w-[1200px] mx-auto p-10 w-screen pt-32">
-        <section className="flex items-center md:h-[500px] h-[400px] justify-between relative">
-          <div className="space-y-6">
-            <p className="font-bold text-6xl text-gray-900">Get FedRAMP.<br className="md:block hidden" /> Sell to government.<br className="md:block hidden" />In <i>Months.</i> </p>
-            <p className="font text-3l">Our software platform directly integrates to your<br className="md:block hidden" /> codebase and automates the FedRAMP process.</p>
-            <Button className="mt-2 bg-gray-200 hover:bg-gray-400 transition-colors font-['Futura']" url={NOTION_URL}>Get started now</Button>
+      <div className="max-w-6xl mx-auto px-4 py-2 mt-24">
+        {/* Header section */}
+        <div className="mb-2">
+          <div className="bg-gray-100 rounded-lg px-3 py-1 inline-flex items-center gap-1">
+            <span className="text-xs text-gray-600">Backed by</span>
+            <img src={YComb} alt="Y Combinator" className="h-4" />
           </div>
-          <div className="absolute -z-10 md:-right-24 -right-[200px] md:top-0 top-16 h-full flex items-center">
-            <img src={Capitol} className="aspect-auto md:h-[450px] h-[300px] md:opacity-100 opacity-40 object-contain" />
-          </div>
-        </section>
-      </div>
-      <section className="flex items-center flex-col bg-gray-900 text-white">
-        <div className="max-w-[1200px] mx-auto p-10 py-14 w-screen">
-          <p className="text-5xl font-bold mb-4 text-center">Save $1M and 10 months.</p>
-          {/* <p className="max-w-[600px] mb-4 mx-auto text-center"><b>Say that 10x faster.</b></p> */}
-        </div>
-        <div className="w-screen relative py-10">
-          <div className="absolute top-1/2 w-full h-[1px] bg-[#B8860B] flex flex-col items-center justify-center md:pr-0 pr-10">
-            <div className="md:max-w-[1200px] max-w-[360px] px-10 mb-0 w-screen flex">
-              <div className="w-[33%] shrink-0">
-                <p className="md:text-2xl text-lg font-bold">Plan and Integrate</p>
-              </div>
-              <div className="w-[33%] shrink-0">
-                <p className="md:text-2xl text-lg font-bold">Begin your Audit</p>
-              </div>
-              <div className="w-[33%] shrink-0">
-                <p className="md:text-2xl text-lg font-bold">Send to FedRAMP</p>
-              </div>
-              <div className="w-[33%] shrink-0 relative h-min self-end md:-left-10">
-                <p className="md:text-2xl text-lg font-bold">ATO</p>
-              </div>
-            </div>
-            <div className="md:max-w-[1200px] max-w-[360px] px-10 w-screen flex justify-between absolute">
-              <div className="w-4 h-4 bg-[#B8860B] rounded-full z-10"></div>
-              <div className="w-4 h-4 bg-[#B8860B] rounded-full z-10"></div>
-              <div className="w-4 h-4 bg-[#B8860B] rounded-full z-10"></div>
-              <div className="w-4 h-4 bg-[#B8860B] rounded-full z-10 relative md:-left-10"></div>
-            </div>
-            <div className="md:max-w-[1200px] max-w-[360px] px-10 py-2 w-screen flex mt-5">
-              <div className="w-1/3">
-                <p className="text-center font-bold text-gray-400 line-through -mb-1 text-lg">3-12 months</p>
-                <div className="flex items-center justify-center space-x-1">
-                  <img src={Icon} className="aspect-square h-5 content-baseline invert drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]" />
-                  <p className="text-center font-bold text-[#FFFFFF] text-lg drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]">1 week</p>
-                </div>
-              </div>
-              <div className="w-1/3">
-                <p className="text-center font-bold text-gray-400 line-through -mb-1 text-lg">4-6 months</p>
-                <div className="flex items-center justify-center space-x-1">
-                  <img src={Icon} className="aspect-square h-5 content-baseline invert drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]" />
-                  <p className="text-center font-bold text-[#FFFFFF] text-lg drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]">2 months</p>
-                </div>
-              </div>
-              <div className="w-1/3">
-                <p className="text-center font-bold text-gray-400 text-lg">3-8 months</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="max-w-[1200px] mx-auto p-10 py-14 w-screen">
-          {/* <p className="max-w-[600px]"><b>Archon gets you to ATO faster and cheaper.</b> Get listed on the federal marketplace in as little as 6 months.</p> */}
-        </div>
-      </section>
-      <div className="max-w-[1200px] mx-auto p-10 py-14 w-screen">
-        <section id="why-archon" className="my-8">
-          <p className="text-5xl font-bold mb-4 text-center text-gray-900">Own your ATO.</p>
-          <p className="max-w-[600px] mb-4 mx-auto text-center">
-            We allow you to own the ATO for your end product—unlike other solutions which rely on significant change request (SCR) authority to accelerate the FedRAMP timeline. Archon's model prevents vendor lock-in and expensive recurring platform fees.
+          <h1 className="flex items-center gap-[170px] text-5xl font-bold py-2">
+            <span>
+              Sell your software<br />
+              to government <span role="img" aria-label="US flag">🇺🇸</span>
+            </span>
+          </h1>
+          
+          <p className="text-xl text-gray-700 mb-6">
+            Archon handles mandatory federal software<br />
+            compliance (called FedRAMP) so you don't have to.
           </p>
 
-          <div className="w-[100%] mx-auto mt-8 rounded-xl bg-gradient-to-br from-gray-900 to-gray-800 p-8 md:p-20">
+          <div className="flex gap-2 md:gap-4">
+            <Link to="/how-it-works">
+              <Button className="text-sm md:text-base px-3 py-1.5 md:px-4 md:py-2">
+                How does it work?
+              </Button>
+            </Link>
+            <Button url={NOTION_URL} className="text-sm md:text-base px-3 py-1.5 md:px-4 md:py-2">
+              Get started
+            </Button>
+          </div>
+        </div>
+
+        {/* Feature section */}
+        <div className="bg-gradient-to-br from-gray-200 to-gray-300 rounded-2xl p-8 mt-10">
+          <h2 className="text-3xl font-bold mb-4">Save 10 months and $1M with Archon's fast-track.</h2>
+
+          <div className="flex gap-12">
+            <div className="bg-white/80 p-8 rounded-xl flex-1">
+              <p className="text-gray-700 mb-2">Take</p>
+              <div className="flex items-end gap-2 mb-2">
+                <span className="text-5xl font-bold">1</span>
+                <span className="text-gray-400 line-through mb-2">11 months</span>
+              </div>
+              <p className="text-gray-700">to integrate<br /> and prep for your audit</p>
+            </div>
+
+            <div className="bg-white/80 p-8 rounded-xl flex-1">
+              <p className="text-gray-700 mb-2">Save</p>
+              <div className="flex items-end gap-2 mb-2">
+                <span className="text-5xl font-bold">$1M+</span>
+              </div>
+              <p className="text-gray-700">in upfront cost<br />compared to consultants</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="max-w-[1200px] mx-auto p-10 py-10 w-screen">
+        <section id="why-archon" className="my-2">
+          <h2 className="text-4xl font-bold mb-2 text-gray-900">Why sell to federal?</h2>
+          <p className="text-xl text-gray-600 mb-2 max-w-2xl">
+          The government's IT purchases account for 20% of the U.S. software market. Also, "federal" isn't just limited to the U.S. government. As of January 2nd, 2024, any defense contractor or Department of Defense (DoD) funded organization seeking to utilize third-party software must ensure that all downstream vendors are also FedRAMP compliant. This recent requirement impacts SMBs' access to the $650B+ military software market.
+          </p>
+        </section>
+      </div>
+      
+      <div className="max-w-[1200px] mx-auto p-10 py-2 w-screen">
+        <section id="why-archon" className="my-2">
+          <h2 className="text-4xl font-bold mb-2 text-gray-900">Four steps to FedRAMP:</h2>
+          <p className="text-xl text-gray-600 mb-12 max-w-2xl">
+          To sell software to government, you need FedRAMP accreditation (kind of like SOC 2). FedRAMP is a government-wide cybersecurity standard.
+          </p>
+
+          <div className="relative max-w-4xl">
+            {/* Timeline line */}
+            <div className="absolute left-[28px] md:left-10 top-0 bottom-0 w-0.5 bg-gray-200"></div>
+
+            {/* Timeline items */}
+            <div className="space-y-12">
+              <div className="relative flex items-start gap-8">
+                <div className="flex-shrink-0 w-20 h-20 bg-gradient-to-br from-[rgb(18,24,38)] to-[rgb(70,85,105)] rounded-full flex items-center justify-center border-4 border-white shadow-md z-10">
+                  <span className="text-3xl font-bold text-white">2</span>
+                </div>
+                <div className="flex-grow pt-3">
+                  <h3 className="text-2xl font-semibold mb-2">Prepare Documentation</h3>
+                  <p className="text-gray-600">Use Archon's Policy Tools to accelerate your documentation process.</p>
+                </div>
+              </div>
+
+              <div className="relative flex items-start gap-8">
+                <div className="flex-shrink-0 w-20 h-20 bg-gradient-to-br from-[rgb(18,24,38)] to-[rgb(90,110,130)] rounded-full flex items-center justify-center border-4 border-white shadow-md z-10">
+                  <span className="text-3xl font-bold text-white">3</span>
+                </div>
+                <div className="flex-grow pt-3">
+                  <h3 className="text-2xl font-semibold mb-2">Get Your Audit</h3>
+                  <p className="text-gray-600">Complete your security assessment.</p>
+                </div>
+              </div>
+
+              <div className="relative flex items-start gap-8">
+                <div className="flex-shrink-0 w-20 h-20 bg-gradient-to-br from-[rgb(18,24,38)] to-[rgb(110,130,150)] rounded-full flex items-center justify-center border-4 border-white shadow-md z-10">
+                  <span className="text-3xl font-bold text-white">4</span>
+                </div>
+                <div className="flex-grow pt-3">
+                  <h3 className="text-2xl font-semibold mb-2">FedRAMP Review</h3>
+                  <p className="text-gray-600">Wait for the Federal Project Management Office to review your audit results.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* <div className="w-[100%] mx-auto mt-8 rounded-xl bg-gradient-to-br from-gray-900 to-gray-800 p-8 md:p-20">
             <div className="flex items-center justify-between md:gap-20 gap-8 flex-col md:flex-row">
               <div className="w-full md:w-1/2">
                 <div className="bg-black rounded-lg p-4 md:p-6 font-mono">
@@ -117,7 +163,7 @@ function App() {
                 <p className="text-gray-300 text-center md:text-left">Your engineering team could integrate your codebase to our SDK in a week. Don't lose months of velocity learning the unwritten rules of FedRAMP.</p>
               </div>
             </div>
-          </div>
+          </div> */}
         </section>
         <section className="my-16 flex items-center justify-center flex-col">
           <p className="text-5xl font-bold mb-4 text-center text-gray-900">Built by former government staffers.</p>
@@ -137,7 +183,7 @@ function App() {
             <p className="text-center text-gray-300 max-w-2xl">
               Improve government efficiency and contribute the latest innovations to our nation.
             </p>
-            <Button className="font-['Futura'] bg-[#B8860B] hover:bg-[#8B6914] transition-colors" url={NOTION_URL}>
+            <Button className="bg-[#B8860B] hover:bg-[#8B6914] transition-colors" url={NOTION_URL}>
               Get started now
             </Button>
           </div>
@@ -159,7 +205,7 @@ function App() {
               <div className="flex flex-col">
 
                 <p className="text-left text-gray-300 max-w-2xl">
-                  We're on a mission to reshape the way the government uses software.
+                  We're on a mission to reshape the way our government uses software.
                 </p>
                 <p className="text-left text-gray-500">© 2025 Archon Technologies</p>
               </div>
