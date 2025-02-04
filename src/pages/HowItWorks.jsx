@@ -19,19 +19,19 @@ function HowItWorks() {
       <nav className="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur-lg z-50 border-b border-gray-100">
         <div className="max-w-[1200px] mx-auto px-4 md:px-10 py-4 flex items-center justify-between">
           <Link to="/" className="flex-shrink-0">
-            <img src={WordmarkBlack} className="h-7 md:h-10" alt="Archon Logo" />
+            <img src={WordmarkBlack} className="h-5 md:h-10" alt="Archon Logo" />
           </Link>
-          <div className="flex items-center gap-4">
-            <div className="flex items-center gap-4">
-              <Link to="/how-it-works" className="text-sm md:text-base text-gray-900 border-b-2 border-gray-900">
+          <div className="flex items-center gap-2 md:gap-4">
+            <div className="flex items-center gap-2 md:gap-4">
+              <Link to="/how-it-works" className="text-xs md:text-base text-gray-900 border-b-2 border-gray-900">
                 How Archon Works
               </Link>
               <a href="https://archon.inc/docs" target="_blank" rel="noopener noreferrer" 
-                 className="text-sm md:text-base text-gray-600 hover:text-gray-900 hover:border-b-2 hover:border-gray-900 transition-all">
+                 className="text-xs md:text-base text-gray-600 hover:text-gray-900 hover:border-b-2 hover:border-gray-900 transition-all">
                 Docs
               </a>
             </div>
-            <Button className="text-sm md:text-base px-2 md:px-4 whitespace-nowrap" url={NOTION_URL}>
+            <Button className="text-xs md:text-base px-2 md:px-4 whitespace-nowrap" url={NOTION_URL}>
               Get started
             </Button>
           </div>
