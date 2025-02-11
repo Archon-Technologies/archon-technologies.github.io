@@ -83,7 +83,7 @@ function App() {
               <p className="text-gray-700 mb-2">Take</p>
               <div className="flex items-end gap-2 mb-2">
                 <span className="text-5xl font-bold">1</span>
-                <span className="text-gray-400 line-through mb-2">11 months</span>
+                <span className="text-gray-400 mb-2"><span className="line-through">11</span> months</span>
               </div>
               <p className="text-gray-700">to integrate<br /> and prep for your audit</p>
             </div>
