@@ -109,21 +109,27 @@ export default function HeroSection() {
                 Save 10 months and $1M
                 <br className="hidden md:inline" /> with Archon's FastTrack
               </div>
-              <div className="flex flex-col md:flex-row gap-4 w-full md:w-auto">
+              <form
+                action="https://formspree.io/f/meoelkaw"
+                method="POST"
+                className="flex flex-col md:flex-row gap-4 w-full md:w-auto"
+              >
                 <input
                   type="email"
+                  name="email"
                   placeholder="your@email.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="h-12 px-6 bg-white/10 text-white placeholder:text-white/70 border border-white rounded-md focus:outline-none focus:ring-2 focus:ring-white/30 transition-all w-full md:w-[280px]"
+                  required
                 />
                 <button
+                  type="submit"
                   className="h-12 px-10 bg-white text-black rounded-md hover:bg-gray-100 transition-colors font-light tracking-wider uppercase font-inter w-full md:w-[200px] whitespace-nowrap"
-                  onClick={() => console.log("Demo booked with:", email)}
                 >
                   Book a Demo
                 </button>
-              </div>
+              </form>
             </div>
           </div>
         </div>

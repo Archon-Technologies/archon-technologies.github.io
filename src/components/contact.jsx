@@ -70,7 +70,11 @@ export default function Contact() {
           </div>
 
           {/* Form */}
-          <form className="w-full max-w-[650px] space-y-6 px-4 fade-in-section">
+          <form
+            action="https://formspree.io/f/xovjnweo"
+            method="POST"
+            className="w-full max-w-[650px] space-y-6 px-4 fade-in-section"
+          >
             {/* Name and Company */}
             <div className="flex flex-col space-y-4">
               <input
@@ -100,6 +104,7 @@ export default function Contact() {
                 value={formData.email}
                 onChange={handleChange}
                 className="flex-1 h-12 px-6 bg-white/10 backdrop-blur-sm border-2 border-white rounded-[12px] text-white placeholder:text-white focus:outline-none focus:border-white/80 transition-colors"
+                required
               />
               <button
                 type="submit"
