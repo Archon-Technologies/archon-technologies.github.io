@@ -11,6 +11,7 @@ export default function Page() {
   const [showHero, setShowHero] = useState(true);
   const [fadeInContent, setFadeInContent] = useState(false);
   const scrollTimeout = useRef<number | null>(null);
+  const initialScrollRef = useRef(false);
 
   // Debounced scroll handler for better performance
   const handleScroll = useCallback(() => {
@@ -19,7 +20,9 @@ export default function Page() {
     }
 
     scrollTimeout.current = window.requestAnimationFrame(() => {
-      if (window.scrollY > 50 && !fadeOut) {
+      // Only trigger fade out on first scroll attempt
+      if (!initialScrollRef.current && !fadeOut) {
+        initialScrollRef.current = true;
         setFadeOut(true);
       }
     });

@@ -16,6 +16,9 @@ import Staffers from "./components/staffers";
 import InfoGrid from "./components/InfoGrid";
 import FastTrack from "./components/FastTrack";
 import FourSteps from "./components/FourSteps";
+import Contact from "./components/contact";
+import Footer from "./components/footer";
+
 
 export default function App() {
   const [email, setEmail] = useState("");
@@ -83,7 +86,8 @@ export default function App() {
       <InfoGrid />
       <FastTrack />
       <FourSteps />
-      {/* Rest of the components */}
+      <Contact />
+      <Footer />
     </>
   );
 }

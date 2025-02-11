@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import WordmarkWhite from "../assets/archon-white.png";
 import WordmarkBlack from "../assets/wordmark-black.svg";
 import Button from "../Button";
@@ -9,6 +9,7 @@ const NOTION_URL = "https://archontechnologies.notion.site/17a00c5fa47f80a7aee0c
 function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -23,6 +24,24 @@ function Header() {
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
   };
+
+  const isActivePath = (path) => {
+    if (path === '/' && location.pathname === '/') return true;
+    if (path !== '/' && location.pathname.startsWith(path)) return true;
+    return false;
+  };
+
+  const linkClasses = (path) => `
+    text-base
+    relative 
+    transition-all
+    duration-200
+    ${scrolled ? 
+      isActivePath(path) ? "text-gray-900 font-bold" : "text-gray-500 hover:text-gray-900 hover:font-bold" 
+      : 
+      isActivePath(path) ? "text-white font-bold" : "text-gray-300 hover:text-white hover:font-bold"
+    }
+  `;
 
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
@@ -50,11 +69,10 @@ function Header() {
         {/* Desktop navigation */}
         <div className="hidden md:flex items-center gap-8 md:gap-10">
           <div className="flex items-center gap-10 font-inter">
+
             <Link 
               to="/how-it-works" 
-              className={`text-base font-medium hover:opacity-75 transition-all ${
-                scrolled ? "text-gray-900" : "text-white"
-              }`}
+              className={linkClasses('/how-it-works')}
             >
               How It Works
             </Link>
@@ -62,16 +80,14 @@ function Header() {
               href="https://archon.inc/docs" 
               target="_blank" 
               rel="noopener noreferrer"
-              className={`text-base font-medium hover:opacity-75 transition-all ${
-                scrolled ? "text-gray-900" : "text-white"
-              }`}
+              className={linkClasses('/docs')}
             >
               Documentation
             </a>
           </div>
           <Button 
             className={`h-11 px-8 text-sm font-light tracking-wider uppercase flex items-center justify-center ${
-              scrolled ? "bg-indigo-600 text-white hover:bg-indigo-700" : "bg-white text-black hover:bg-gray-100"
+              scrolled ? "bg-navy-900 text-white hover:bg-navy-800" : "bg-white text-black hover:bg-gray-100"
             }`} 
             url={NOTION_URL}
           >
@@ -82,14 +98,19 @@ function Header() {
 
       {/* Mobile menu */}
       <div className={`md:hidden transition-all duration-300 overflow-hidden ${
-        isMenuOpen ? 'max-h-48' : 'max-h-0'
+        isMenuOpen ? 'max-h-64' : 'max-h-0'
       } ${scrolled ? 'bg-white/90 backdrop-blur-xl' : 'bg-black/80'}`}>
         <div className="px-4 py-2">
           <Link 
+            to="/" 
+            className={`block py-2 ${linkClasses('/')}`}
+            onClick={() => setIsMenuOpen(false)}
+          >
+            Home
+          </Link>
+          <Link 
             to="/how-it-works" 
-            className={`block py-2 text-base font-medium hover:opacity-75 transition-all ${
-              scrolled ? "text-gray-900" : "text-white"
-            }`}
+            className={`block py-2 ${linkClasses('/how-it-works')}`}
             onClick={() => setIsMenuOpen(false)}
           >
             How It Works
@@ -98,9 +119,7 @@ function Header() {
             href="https://archon.inc/docs" 
             target="_blank" 
             rel="noopener noreferrer"
-            className={`block py-2 text-base font-medium hover:opacity-75 transition-all ${
-              scrolled ? "text-gray-900" : "text-white"
-            }`}
+            className={`block py-2 ${linkClasses('/docs')}`}
             onClick={() => setIsMenuOpen(false)}
           >
             Documentation
@@ -108,7 +127,7 @@ function Header() {
           <div className="py-2">
             <Button 
               className={`w-full h-11 text-sm font-light tracking-wider uppercase flex items-center justify-center ${
-                scrolled ? "bg-indigo-600 text-white hover:bg-indigo-700" : "bg-white text-black hover:bg-gray-100"
+                scrolled ? "bg-navy-900 text-white hover:bg-navy-800" : "bg-white text-black hover:bg-gray-100"
               }`} 
               url={NOTION_URL}
             >

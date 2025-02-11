@@ -15,11 +15,11 @@ function FourSteps() {
       rootMargin: '50px'
     });
 
-    const steps = document.querySelectorAll('.step-card');
-    steps.forEach(step => observer.observe(step));
+    const elements = document.querySelectorAll('.fade-in-section, .step-card');
+    elements.forEach(el => observer.observe(el));
 
     return () => {
-      steps.forEach(step => observer.unobserve(step));
+      elements.forEach(el => observer.unobserve(el));
     };
   }, []);
 
@@ -27,6 +27,15 @@ function FourSteps() {
     <div className="relative mx-[2vw] py-[8vh] bg-white">
       <style>
         {`
+          .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+          }
+          .fade-in-section.show {
+            opacity: 1;
+            transform: translateY(0);
+          }
           .step-card {
             opacity: 0;
             transform: translateY(10px);
@@ -53,7 +62,7 @@ function FourSteps() {
       <div className="flex flex-col md:flex-row gap-12">
         {/* Left side - Text content */}
         <div className="md:w-1/3">
-          <div className="md:sticky md:top-24">
+          <div className="md:sticky md:top-24 fade-in-section">
             <h2 className="font-inter text-[36px] sm:text-[48px] md:text-[55px] lg:text-[55px] tracking-[-0.06em] leading-tight mb-4">
               Four Steps to FedRAMP
             </h2>

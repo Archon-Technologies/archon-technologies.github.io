@@ -92,9 +92,9 @@ export default function HeroSection() {
       <div className="relative h-full w-full flex flex-col justify-between">
         {/* Center Content */}
         <div className="flex-1 flex flex-col items-center justify-center text-center px-4 sm:px-6 lg:px-8">
-          <h1 className="font-mono text-4xl sm:text-5xl md:text-6xl lg:text-[72px] text-white mb-4 leading-tight tracking-tight max-w-4xl font-semibold">
+          <h1 className="font-inter text-4xl sm:text-5xl md:text-6xl lg:text-[72px] text-white mb-4 leading-tight tracking-tight max-w-4xl font-semibold">
             Sell your software to
-            <br className="hidden sm:inline" /> the government
+            <br className="hidden sm:inline" /> the government.
           </h1>
           <p className="font-sans text-xl sm:text-2xl md:text-2xl lg:text-3xl text-white max-w-3xl leading-relaxed tracking-wide">
             Archon handles mandatory federal software compliance (called FedRAMP) so you can innovate faster.
