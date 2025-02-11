@@ -79,7 +79,7 @@ export default function Contact() {
                 placeholder="Your name"
                 value={formData.name}
                 onChange={handleChange}
-                className="w-full h-12 px-6 bg-white/10 border-2 border-white rounded-[12px] text-white placeholder:text-white focus:outline-none focus:border-white/80 transition-colors"
+                className="w-full h-12 px-6 bg-white/10 backdrop-blur-sm border-2 border-white rounded-[12px] text-white placeholder:text-white focus:outline-none focus:border-white/80 transition-colors"
               />
               <input
                 type="text"
@@ -87,7 +87,7 @@ export default function Contact() {
                 placeholder="Company"
                 value={formData.company}
                 onChange={handleChange}
-                className="w-full h-12 px-6 bg-white/10 border-2 border-white rounded-[12px] text-white placeholder:text-white focus:outline-none focus:border-white/80 transition-colors"
+                className="w-full h-12 px-6 bg-white/10 backdrop-blur-sm border-2 border-white rounded-[12px] text-white placeholder:text-white focus:outline-none focus:border-white/80 transition-colors"
               />
             </div>
 
@@ -99,7 +99,7 @@ export default function Contact() {
                 placeholder="Your email"
                 value={formData.email}
                 onChange={handleChange}
-                className="flex-1 h-12 px-6 bg-white/10 border-2 border-white rounded-[12px] text-white placeholder:text-white focus:outline-none focus:border-white/80 transition-colors"
+                className="flex-1 h-12 px-6 bg-white/10 backdrop-blur-sm border-2 border-white rounded-[12px] text-white placeholder:text-white focus:outline-none focus:border-white/80 transition-colors"
               />
               <button
                 type="submit"

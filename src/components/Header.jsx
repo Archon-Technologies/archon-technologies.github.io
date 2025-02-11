@@ -37,7 +37,7 @@ function Header() {
     transition-all
     duration-200
     ${scrolled ? 
-      isActivePath(path) ? "text-gray-900 font-bold" : "text-gray-500 hover:text-gray-900 hover:font-bold" 
+      isActivePath(path) ? "text-white font-bold" : "text-gray-300 hover:text-white hover:font-bold" 
       : 
       isActivePath(path) ? "text-white font-bold" : "text-gray-300 hover:text-white hover:font-bold"
     }
@@ -45,12 +45,12 @@ function Header() {
 
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-      scrolled ? "bg-white/90 backdrop-blur-xl shadow-sm" : "bg-transparent"
+      scrolled ? "bg-gray-900/80 backdrop-blur-xl shadow-sm mx-4 mt-4 rounded-2xl" : "bg-transparent"
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between">
         <Link to="/" className="flex-shrink-0">
           <img 
-            src={scrolled ? WordmarkBlack : WordmarkWhite} 
+            src={WordmarkWhite}
             className="h-8 md:h-10" 
             alt="Archon Logo" 
           />
@@ -61,9 +61,9 @@ function Header() {
           className="md:hidden p-2"
           onClick={toggleMenu}
         >
-          <div className={`w-6 h-0.5 mb-1.5 transition-all ${scrolled ? 'bg-gray-900' : 'bg-white'} ${isMenuOpen ? 'transform rotate-45 translate-y-2' : ''}`}></div>
-          <div className={`w-6 h-0.5 mb-1.5 transition-all ${scrolled ? 'bg-gray-900' : 'bg-white'} ${isMenuOpen ? 'opacity-0' : ''}`}></div>
-          <div className={`w-6 h-0.5 transition-all ${scrolled ? 'bg-gray-900' : 'bg-white'} ${isMenuOpen ? 'transform -rotate-45 -translate-y-2' : ''}`}></div>
+          <div className={`w-6 h-0.5 mb-1.5 transition-all bg-white ${isMenuOpen ? 'transform rotate-45 translate-y-2' : ''}`}></div>
+          <div className={`w-6 h-0.5 mb-1.5 transition-all bg-white ${isMenuOpen ? 'opacity-0' : ''}`}></div>
+          <div className={`w-6 h-0.5 transition-all bg-white ${isMenuOpen ? 'transform -rotate-45 -translate-y-2' : ''}`}></div>
         </button>
 
         {/* Desktop navigation */}
@@ -87,7 +87,7 @@ function Header() {
           </div>
           <Button 
             className={`h-11 px-8 text-sm font-light tracking-wider uppercase flex items-center justify-center ${
-              scrolled ? "bg-navy-900 text-white hover:bg-navy-800" : "bg-white text-black hover:bg-gray-100"
+              scrolled ? "bg-white text-navy-900 hover:bg-gray-100" : "bg-white text-black hover:bg-gray-100"
             }`} 
             url={NOTION_URL}
           >
@@ -99,7 +99,7 @@ function Header() {
       {/* Mobile menu */}
       <div className={`md:hidden transition-all duration-300 overflow-hidden ${
         isMenuOpen ? 'max-h-64' : 'max-h-0'
-      } ${scrolled ? 'bg-white/90 backdrop-blur-xl' : 'bg-black/80'}`}>
+      } ${scrolled ? 'bg-gray-900/80 backdrop-blur-xl rounded-b-2xl' : 'bg-black/80'}`}>
         <div className="px-4 py-2">
           <Link 
             to="/" 
@@ -127,7 +127,7 @@ function Header() {
           <div className="py-2">
             <Button 
               className={`w-full h-11 text-sm font-light tracking-wider uppercase flex items-center justify-center ${
-                scrolled ? "bg-navy-900 text-white hover:bg-navy-800" : "bg-white text-black hover:bg-gray-100"
+                scrolled ? "bg-white text-navy-900 hover:bg-gray-100" : "bg-white text-black hover:bg-gray-100"
               }`} 
               url={NOTION_URL}
             >

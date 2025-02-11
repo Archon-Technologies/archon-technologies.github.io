@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { Helmet } from 'react-helmet-async';
 import archonVideo from "./assets/ArchonVideo.mp4";
 import { Link } from "react-router-dom";
 import Archon from "./assets/archon.svg";
@@ -80,6 +81,23 @@ export default function App() {
 
   return (
     <>
+      <Helmet>
+        <title>Archon - AI for Government</title>
+        <meta name="description" content="Archon helps government staff be more effective with AI-powered tools." />
+        
+        {/* OpenGraph tags */}
+        <meta property="og:title" content="Archon - AI for Government" />
+        <meta property="og:description" content="Archon helps government staff be more effective with AI-powered tools." />
+        <meta property="og:image" content="/archon-og.png" />
+        <meta property="og:url" content="https://archon.ai" />
+        <meta property="og:type" content="website" />
+        
+        {/* Twitter Card tags */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Archon - AI for Government" />
+        <meta name="twitter:description" content="Archon helps government staff be more effective with AI-powered tools." />
+        <meta name="twitter:image" content="/archon-og.png" />
+      </Helmet>
       <HeroSection />
       <Header />
       <Staffers />
