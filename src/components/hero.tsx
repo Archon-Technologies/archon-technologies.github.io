@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from "react"
 import archonVideo from "../assets/ArchonVideo.mp4"
-// @ts-ignore
 
 export default function HeroSection() {
   const [email, setEmail] = useState("")

@@ -16,7 +16,6 @@ import Staffers from "./components/staffers";
 import InfoGrid from "./components/InfoGrid";
 import FastTrack from "./components/FastTrack";
 import FourSteps from "./components/FourSteps";
-// @ts-ignore
 
 export default function App() {
   const [email, setEmail] = useState("");
