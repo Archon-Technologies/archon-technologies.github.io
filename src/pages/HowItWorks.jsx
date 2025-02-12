@@ -1,191 +1,267 @@
-import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState } from 'react';
+import Header from '../components/Header';
 import Button from '../Button';
-import WordmarkBlack from '../assets/wordmark-black.svg';
-import Archon from '../assets/archon.svg';
 import { shuffle } from 'txt-shuffle';
+import Archon from '../assets/archon.svg';
+import { motion } from 'framer-motion';
 
 const NOTION_URL = "https://archontechnologies.notion.site/17a00c5fa47f80a7aee0c10e961f30dd";
 
 function HowItWorks() {
-  const [showContent, setShowContent] = useState(false);
+  const [showContent, setShowContent] = useState(true);
 
-  useEffect(() => {
-    setShowContent(true);
-  }, []);
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.15
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.5
+      }
+    }
+  };
 
   return (
-    <>
-      <nav className="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur-lg z-50 border-b border-gray-100">
-        <div className="max-w-[1200px] mx-auto px-4 md:px-10 py-4 flex items-center justify-between">
-          <Link to="/" className="flex-shrink-0">
-            <img src={WordmarkBlack} className="h-5 md:h-10" alt="Archon Logo" />
-          </Link>
-          <div className="flex items-center gap-2 md:gap-4">
-            <div className="flex items-center gap-2 md:gap-4">
-              <Link to="/how-it-works" className="text-xs md:text-base text-gray-900 border-b-2 border-gray-900">
-                How Archon Works
-              </Link>
-              <a href="https://archon.inc/docs" target="_blank" rel="noopener noreferrer" 
-                 className="text-xs md:text-base text-gray-600 hover:text-gray-900 hover:border-b-2 hover:border-gray-900 transition-all">
-                Docs
-              </a>
-            </div>
-            <Button className="text-xs md:text-base px-2 md:px-4 whitespace-nowrap" url={NOTION_URL}>
-              Get started
-            </Button>
-          </div>
-        </div>
-      </nav>
+    <div className="min-h-screen bg-white font-inter">
+      <div className="bg-[#0A0A0A]">
+        <Header />
+        
+        <div className="max-w-[1200px] mx-auto p-6 md:p-10 pt-40 md:pt-48 pb-20">
+          <motion.div 
+            className="text-left max-w-3xl mx-auto"
+            initial="hidden"
+            animate="visible"
+            variants={containerVariants}
+          >
+            <motion.div variants={itemVariants} className="font-mono text-gray-400 mb-2">// FEDRAMP ASSESSMENT</motion.div>
+            
+            <motion.div variants={itemVariants} className="mb-8">
+              <h1 className="text-4xl md:text-5xl font-light mb-2 text-white">
+                <span className="text-primary font-mono">&gt; </span>FedRAMP.breakdown()
+              </h1>
+              <div className="text-gray-400 font-mono text-sm">
+                @params: government_sales = true;
+              </div>
+            </motion.div>
+            
+            <motion.div 
+              variants={itemVariants}
+              className="bg-gradient-to-br from-gray-900 to-black border border-gray-800 rounded-lg p-6 mb-8 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]"
+            >
+              <div className="font-mono text-gray-300 mb-4">
+                <span className="text-[#FFB23F]">const</span> <span className="text-[#61AFEF]">BLUF</span> = {`{`}
+              </div>
+              <div className="font-mono text-gray-200 ml-4">
+                requirement: <span className="text-[#98C379]">"FedRAMP accreditation"</span>,<br/>
+                comparison: <span className="text-[#98C379]">"Similar to SOC 2"</span>,<br/>
+                standardCost: <span className="text-[#E5C07B]">1400000</span>,<br/>
+                standardTimeline: <span className="text-[#E5C07B]">18</span>, <span className="text-gray-400">// months</span><br/>
+                level: <span className="text-[#98C379]">"moderate"</span>
+              </div>
+              <div className="font-mono text-gray-300">{`}`};</div>
+            </motion.div>
 
-      <div className={`max-w-[1200px] mx-auto p-10 pt-32 transition-opacity duration-500 ${showContent ? 'opacity-100' : 'opacity-0'}`}>
-        <div className="text-center">
-          <h1 className="text-5xl font-bold mb-8">FedRAMP, broken down:</h1>
-          <p className="text-xl mb-8">So you want to sell to government. What do you do?</p>
-          
-          <p className="text-xl mb-12">
-            <span className="font-bold">BLUF:</span> To sell software to government, you need FedRAMP accreditation (kind of like SOC 2). FedRAMP is a government-wide security standard that typically costs ~$1.4M and takes 16-18 months at the moderate level.<br/>
-            <span className="font-bold text-[#B8860B]">Archon cuts the accreditation timeline by $1M+ and 10 months.</span>
-          </p>
-        </div>
-
-        <div className="relative max-w-3xl mx-auto">
-          {/* Timeline line */}
-          <div className="absolute left-[20px] md:left-[28px] top-0 bottom-0 w-1 bg-gradient-to-b from-gray-900 to-gray-900"></div>
-
-          {/* Timeline items */}
-          <div className="space-y-12 md:space-y-20">
-            <div className="relative flex gap-4 md:gap-12">
-              <div className="flex-shrink-0">
-                <div className="w-14 h-14 bg-gradient-to-br from-[rgb(18,24,38)] to-[rgb(42,56,77)] rounded-full flex items-center justify-center border-4 border-white shadow-lg z-10 relative">
-                  <span className="text-xl font-bold text-white">01</span>
-                </div>
+            <motion.div 
+              variants={itemVariants}
+              className="bg-gradient-to-br from-[#1a1a1a] to-black border border-primary/20 rounded-lg p-6 shadow-[inset_0_1px_1px_rgba(255,255,255,0.05),0_0_20px_rgba(184,134,11,0.1)]"
+            >
+              <div className="font-mono text-[#98C379] mb-2">// ARCHON OPTIMIZATION</div>
+              <div className="font-mono text-gray-200">
+                timeline.reduce(<span className="text-[#E5C07B]">10</span>); <span className="text-gray-400">// months</span><br/>
+                costs.reduce(<span className="text-[#E5C07B]">1000000</span>); <span className="text-gray-400">// USD</span>
               </div>
-              <div className="flex-grow bg-white rounded-xl p-6 md:p-8 shadow-lg border border-gray-100">
-                <h2 className="text-xl md:text-2xl font-bold mb-3 md:mb-4">Gap Assessment</h2>
-                <p className="text-base md:text-lg text-gray-600 font-semibold mb-2">Archon: Saves $40K</p>
-                <p className="text-base md:text-lg text-gray-600">Details: Archon completely eliminates the need for a gap assessment.</p>
-              </div>
-            </div>
-
-            <div className="relative flex gap-4 md:gap-12">
-              <div className="flex-shrink-0">
-                <div className="w-14 h-14 bg-gradient-to-br from-[rgb(18,24,38)] to-[rgb(70,85,105)] rounded-full flex items-center justify-center border-4 border-white shadow-lg z-10 relative">
-                  <span className="text-xl font-bold text-white">02</span>
-                </div>
-              </div>
-              <div className="flex-grow bg-white rounded-xl p-6 md:p-8 shadow-lg border border-gray-100">
-                <h2 className="text-xl md:text-2xl font-bold mb-3 md:mb-4">Implement Security Requirements</h2>
-                <p className="text-base md:text-lg text-gray-600 font-semibold mb-2">Archon: Saves $500K, 8 months</p>
-                <p className="text-base md:text-lg text-gray-600">Details: Archon's SDK cuts this step down to 1 week. This step is where you implement the NIST 800-53 controls.</p>
-              </div>
-            </div>
-
-            <div className="relative flex gap-4 md:gap-12">
-              <div className="flex-shrink-0">
-                <div className="w-14 h-14 bg-gradient-to-br from-[rgb(18,24,38)] to-[rgb(90,110,130)] rounded-full flex items-center justify-center border-4 border-white shadow-lg z-10 relative">
-                  <span className="text-xl font-bold text-white">03</span>
-                </div>
-              </div>
-              <div className="flex-grow bg-white rounded-xl p-6 md:p-8 shadow-lg border border-gray-100">
-                <h2 className="text-xl md:text-2xl font-bold mb-3 md:mb-4">Prep the System Security Plan (SSP)</h2>
-                <p className="text-base md:text-lg text-gray-600 font-semibold mb-2">Archon: Saves $400K, 3 months</p>
-                <p className="text-base md:text-lg text-gray-600">Details: Archon's policy tools cut this step down to 1 month. The SSP is an ~800 page document that explains how you implemented the NIST controls. A single mistake in this step can set your project timeline back by 3-6 months.</p>
-              </div>
-            </div>
-
-            <div className="relative flex gap-4 md:gap-12">
-              <div className="flex-shrink-0">
-                <div className="w-14 h-14 bg-gradient-to-br from-[rgb(18,24,38)] to-[rgb(110,130,150)] rounded-full flex items-center justify-center border-4 border-white shadow-lg z-10 relative">
-                  <span className="text-xl font-bold text-white">04</span>
-                </div>
-              </div>
-              <div className="flex-grow bg-white rounded-xl p-6 md:p-8 shadow-lg border border-gray-100">
-                <h2 className="text-xl md:text-2xl font-bold mb-3 md:mb-4">Get Audited</h2>
-                <p className="text-base md:text-lg text-gray-600 font-semibold mb-2">Archon: Saves $50K</p>
-                <p className="text-base md:text-lg text-gray-600">Details: A government-certified 3rd party auditor assesses your security package, and prepares a Security Assessment Report (SAR). This step takes 2-3 months.</p>
-              </div>
-            </div>
-
-            <div className="relative flex gap-4 md:gap-12">
-              <div className="flex-shrink-0">
-                <div className="w-14 h-14 bg-gradient-to-br from-[rgb(18,24,38)] to-[rgb(130,150,170)] rounded-full flex items-center justify-center border-4 border-white shadow-lg z-10 relative">
-                  <span className="text-xl font-bold text-white">05</span>
-                </div>
-              </div>
-              <div className="flex-grow bg-white rounded-xl p-6 md:p-8 shadow-lg border border-gray-100">
-                <h2 className="text-xl md:text-2xl font-bold mb-3 md:mb-4">Send Audit Report to FedRAMP Office</h2>
-                <p className="text-base md:text-lg text-gray-600 font-semibold mb-2">Final Step</p>
-                <p className="text-base md:text-lg text-gray-600">Details: The FedRAMP Project Management Office reviews the SAR, and checks the requirements one more time, before issuing a favorable determination.</p>
-              </div>
-            </div>
-
-            <div className="relative flex gap-4 md:gap-12">
-              <div className="flex-shrink-0">
-                <div className="w-14 h-14 bg-gradient-to-br from-[rgb(18,24,38)] to-[rgb(130,150,170)] rounded-full flex items-center justify-center border-4 border-white shadow-lg z-10 relative">
-                  <span className="text-xl font-bold text-white">06</span>
-                </div>
-              </div>
-              <div className="flex-grow bg-white rounded-xl p-6 md:p-8 shadow-lg border border-gray-100">
-                <h2 className="text-xl md:text-2xl font-bold mb-3 md:mb-4">Continuous Monitoring</h2>
-                <p className="text-base md:text-lg text-gray-600 font-semibold mb-2">Post-Accreditation</p>
-                <p className="text-base md:text-lg text-gray-600">Details: Once FedRAMP accredited, you are expected to prepare regular Plan of Action & Milestone (POA&M) reports, and continuously monitor your system. Archon's platform includes both of these services for free.</p>
-              </div>
-            </div>
-
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
       </div>
 
-      <div className="py-12"></div>
-
-      <section className="bg-gray-900 text-white relative overflow-hidden">
-        <div className="max-w-[1200px] mx-auto p-10 py-2 w-screen flex md:flex-row flex-col justify-center items-center relative">
-          <div className="space-y-4 flex flex-col items-center relative mt-16">
-            <p className="text-5xl font-bold text-center font-['Futura'] tracking-wider">
-              <span className="text-[#B8860B]">&gt;</span>Inspire American Innovation
-            </p>
-            <p className="text-center text-gray-300 max-w-2xl">
-              Improve government efficiency and contribute the latest innovations to our nation.
-            </p>
-            <Button className="bg-[#B8860B] hover:bg-[#8B6914] transition-colors" url={NOTION_URL}>
-              Get started now
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-gray-900 text-white">
-        <div className="max-w-[1200px] mx-auto p-10 w-screen">
-          <div className="flex justify-center items-center">
-            <div className="h-[2px] w-1/4 bg-[#B8860B]" />
-            <div className="mx-4 w-6 h-6 border-2 border-[#B8860B] rotate-45" />
-            <div className="h-[2px] w-1/4 bg-[#B8860B]" />
-          </div>
-
-          <div className="md:flex justify-between p-3 items-center">
-            <div className="flex items-center">
-              <img src={Archon} alt="Archon Logo" className="h-16 mr-8 float-right brightness-100" />
-              <div className="flex flex-col">
-                <p className="text-left text-gray-300 max-w-2xl">
-                  We're on a mission to reshape the way our government uses software.
-                </p>
-                <p className="text-left text-gray-500">© 2025 Archon Technologies</p>
+      <div className="max-w-[1200px] mx-auto px-6 md:px-10 mt-[5vh]">        <motion.div 
+          className="relative max-w-3xl mx-auto pt-20"
+          initial="hidden"
+          animate="visible"
+          variants={containerVariants}
+        >
+          <div className="absolute left-[20px] md:left-[28px] top-24 bottom-0 w-[2px] bg-gradient-to-b from-primary via-primary/50 to-transparent"></div>
+          
+          <div className="space-y-16 md:space-y-24 relative">
+            <motion.div 
+              variants={itemVariants}
+              className="relative flex gap-6 md:gap-12"
+            >
+              <div className="flex-shrink-0 relative">
+                <div className="w-14 h-14 bg-[#0A0A0A] rounded-full flex items-center justify-center border-2 border-primary shadow-[0_0_15px_rgba(184,134,11,0.2)] z-10 relative group transition-all duration-300 hover:shadow-[0_0_20px_rgba(184,134,11,0.4)]">
+                  <span className="font-mono text-white group-hover:scale-110 transition-transform text-lg font-light">01</span>
+                </div>
+                <div className="absolute inset-0 bg-primary/10 rounded-full filter blur-xl"></div>
               </div>
-            </div>
+              <div className="flex-grow bg-gradient-to-br from-[#0A0A0A] to-[#151515] rounded-xl p-6 md:p-8 shadow-lg border border-gray-800/50 hover:border-primary/20 transition-colors duration-300">
+                <div className="font-mono text-[#98C379] text-sm mb-3">process.step(1)</div>
+                <h2 className="text-2xl font-light text-gray-100 mb-4">Gap Assessment</h2>
+                <p className="font-mono text-[#E5C07B] mb-3">
+                  <span className="text-gray-400">savings:</span> $40K
+                </p>
+                <p className="text-base md:text-lg text-gray-300 font-light leading-relaxed">
+                  Archon completely eliminates the need for a gap assessment.
+                </p>
+              </div>
+            </motion.div>
 
-            <div className="md:mt-0 mt-10">
-              <p className="text-2xl font-bold md:text-right font-['Futura']">Contact</p>
-              <p className="md:text-right text-gray-300">
-                San Francisco, CA<br />
-                (628) 268-5792<br />
-                inquiries@getarchon.com
-              </p>
-            </div>
+            <motion.div 
+              variants={itemVariants}
+              className="relative flex gap-6 md:gap-12"
+            >
+              <div className="flex-shrink-0 relative">
+                <div className="w-14 h-14 bg-[#0A0A0A] rounded-full flex items-center justify-center border-2 border-primary shadow-[0_0_15px_rgba(184,134,11,0.2)] z-10 relative group transition-all duration-300 hover:shadow-[0_0_20px_rgba(184,134,11,0.4)]">
+                  <span className="font-mono text-white group-hover:scale-110 transition-transform text-lg font-light">02</span>
+                </div>
+                <div className="absolute inset-0 bg-primary/10 rounded-full filter blur-xl"></div>
+              </div>
+              <div className="flex-grow bg-gradient-to-br from-[#0A0A0A] to-[#151515] rounded-xl p-6 md:p-8 shadow-lg border border-gray-800/50 hover:border-primary/20 transition-colors duration-300">
+                <div className="font-mono text-[#98C379] text-sm mb-3">process.step(2)</div>
+                <h2 className="text-2xl font-light text-gray-100 mb-4">Implement Security Requirements</h2>
+                <p className="font-mono text-[#E5C07B] mb-3">
+                  <span className="text-gray-400">savings:</span> $500K, 8 months
+                </p>
+                <p className="text-base md:text-lg text-gray-300 font-light leading-relaxed">
+                  Arch's SDK cuts this step down to 1 week. This step is where you implement the NIST 800-53 controls.
+                </p>
+              </div>
+            </motion.div>
+
+            <motion.div 
+              variants={itemVariants}
+              className="relative flex gap-6 md:gap-12"
+            >
+              <div className="flex-shrink-0 relative">
+                <div className="w-14 h-14 bg-[#0A0A0A] rounded-full flex items-center justify-center border-2 border-primary shadow-[0_0_15px_rgba(184,134,11,0.2)] z-10 relative group transition-all duration-300 hover:shadow-[0_0_20px_rgba(184,134,11,0.4)]">
+                  <span className="font-mono text-white group-hover:scale-110 transition-transform text-lg font-light">03</span>
+                </div>
+                <div className="absolute inset-0 bg-primary/10 rounded-full filter blur-xl"></div>
+              </div>
+              <div className="flex-grow bg-gradient-to-br from-[#0A0A0A] to-[#151515] rounded-xl p-6 md:p-8 shadow-lg border border-gray-800/50 hover:border-primary/20 transition-colors duration-300">
+                <div className="font-mono text-[#98C379] text-sm mb-3">process.step(3)</div>
+                <h2 className="text-2xl font-light text-gray-100 mb-4">Prep the System Security Plan (SSP)</h2>
+                <p className="font-mono text-[#E5C07B] mb-3">
+                  <span className="text-gray-400">savings:</span> $400K, 3 months
+                </p>
+                <p className="text-base md:text-lg text-gray-300 font-light leading-relaxed">
+                  Arch's policy tools cut this step down to 1 month. The SSP is an ~800 page document that explains how you implemented the NIST controls. A single mistake in this step can set your project timeline back by 3-6 months.
+                </p>
+              </div>
+            </motion.div>
+
+            <motion.div 
+              variants={itemVariants}
+              className="relative flex gap-6 md:gap-12"
+            >
+              <div className="flex-shrink-0 relative">
+                <div className="w-14 h-14 bg-[#0A0A0A] rounded-full flex items-center justify-center border-2 border-primary shadow-[0_0_15px_rgba(184,134,11,0.2)] z-10 relative group transition-all duration-300 hover:shadow-[0_0_20px_rgba(184,134,11,0.4)]">
+                  <span className="font-mono text-white group-hover:scale-110 transition-transform text-lg font-light">04</span>
+                </div>
+                <div className="absolute inset-0 bg-primary/10 rounded-full filter blur-xl"></div>
+              </div>
+              <div className="flex-grow bg-gradient-to-br from-[#0A0A0A] to-[#151515] rounded-xl p-6 md:p-8 shadow-lg border border-gray-800/50 hover:border-primary/20 transition-colors duration-300">
+                <div className="font-mono text-[#98C379] text-sm mb-3">process.step(4)</div>
+                <h2 className="text-2xl font-light text-gray-100 mb-4">Get Audited</h2>
+                <p className="font-mono text-[#E5C07B] mb-3">
+                  <span className="text-gray-400">savings:</span> $50K
+                </p>
+                <p className="text-base md:text-lg text-gray-300 font-light leading-relaxed">
+                  A government-certified 3rd party auditor assesses your security package, and prepares a Security Assessment Report (SAR). This step takes 2-3 months.
+                </p>
+              </div>
+            </motion.div>
+
+            <motion.div 
+              variants={itemVariants}
+              className="relative flex gap-6 md:gap-12"
+            >
+              <div className="flex-shrink-0 relative">
+                <div className="w-14 h-14 bg-[#0A0A0A] rounded-full flex items-center justify-center border-2 border-primary shadow-[0_0_15px_rgba(184,134,11,0.2)] z-10 relative group transition-all duration-300 hover:shadow-[0_0_20px_rgba(184,134,11,0.4)]">
+                  <span className="font-mono text-white group-hover:scale-110 transition-transform text-lg font-light">05</span>
+                </div>
+                <div className="absolute inset-0 bg-primary/10 rounded-full filter blur-xl"></div>
+              </div>
+              <div className="flex-grow bg-gradient-to-br from-[#0A0A0A] to-[#151515] rounded-xl p-6 md:p-8 shadow-lg border border-gray-800/50 hover:border-primary/20 transition-colors duration-300">
+                <div className="font-mono text-[#98C379] text-sm mb-3">process.step(5)</div>
+                <h2 className="text-2xl font-light text-gray-100 mb-4">Send Audit Report to FedRAMP Office</h2>
+                <p className="font-mono text-[#E5C07B] mb-3">
+                  Final Step
+                </p>
+                <p className="text-base md:text-lg text-gray-300 font-light leading-relaxed">
+                  The FedRAMP Project Management Office reviews the SAR, and checks the requirements one more time, before issuing a favorable determination.
+                </p>
+              </div>
+            </motion.div>
+
+            <motion.div 
+              variants={itemVariants}
+              className="relative flex gap-6 md:gap-12"
+            >
+              <div className="flex-shrink-0 relative">
+                <div className="w-14 h-14 bg-[#0A0A0A] rounded-full flex items-center justify-center border-2 border-primary shadow-[0_0_15px_rgba(184,134,11,0.2)] z-10 relative group transition-all duration-300 hover:shadow-[0_0_20px_rgba(184,134,11,0.4)]">
+                  <span className="font-mono text-white group-hover:scale-110 transition-transform text-lg font-light">06</span>
+                </div>
+                <div className="absolute inset-0 bg-primary/10 rounded-full filter blur-xl"></div>
+              </div>
+              <div className="flex-grow bg-gradient-to-br from-[#0A0A0A] to-[#151515] rounded-xl p-6 md:p-8 shadow-lg border border-gray-800/50 hover:border-primary/20 transition-colors duration-300">
+                <div className="font-mono text-[#98C379] text-sm mb-3">process.step(6)</div>
+                <h2 className="text-2xl font-light text-gray-100 mb-4">Continuous Monitoring</h2>
+                <p className="font-mono text-[#E5C07B] mb-3">
+                  Post-Accreditation
+                </p>
+                <p className="text-base md:text-lg text-gray-300 font-light leading-relaxed">
+                  Once FedRAMP accredited, you are expected to prepare regular Plan of Action & Milestone (POA&M) reports, and continuously monitor your system. Arch's platform includes both of these services for free.
+                </p>
+              </div>
+            </motion.div>
           </div>
-        </div>
-      </section>
-    </>
+        </motion.div>
+      </div>
+
+      <div className="max-w-[1200px] mx-auto px-6 md:px-10 pb-20">
+        <motion.div 
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+          className="text-center max-w-2xl mx-auto mt-20"
+        >
+          <motion.h2 
+            variants={itemVariants}
+            className="text-2xl md:text-3xl font-light text-gray-800 mb-4"
+          >
+            Ready to accelerate your FedRAMP journey?
+          </motion.h2>
+          <motion.p 
+            variants={itemVariants}
+            className="text-gray-600 mb-8"
+          >
+            Learn more about how Archon can help you achieve FedRAMP certification faster and more cost-effectively.
+          </motion.p>
+          <motion.div variants={itemVariants}>
+            <a
+              href={NOTION_URL}
+              target="_blank"
+              rel="noopener noreferrer" 
+              className="font-inter bg-[#0A0A0A] text-white px-8 py-4 rounded tracking-[-0.06em] uppercase text-sm transition-all duration-200 hover:bg-gray-800 hover:scale-105 w-fit mx-auto flex items-center gap-2 shadow-lg"
+            >
+              View Full Breakdown ↗
+            </a>
+          </motion.div>
+        </motion.div>
+      </div>
+
+    </div>
   );
 }
 
