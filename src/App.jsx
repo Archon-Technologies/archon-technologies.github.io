@@ -1,16 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Helmet } from 'react-helmet-async';
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import archonVideo from "./assets/ArchonVideo.mp4";
-import Archon from "./assets/archon.svg";
-import Capitol from "./assets/capitol-render.png";
-import Georgialogo from "./assets/georgialogo.png";
-import Icon from "./assets/icon.svg";
-import Nistlogo from "./assets/nistlogo.png";
-import Statelogo from "./assets/statelogo.png";
-import WordmarkBlack from "./assets/wordmark-black.svg";
-import YComb from "./assets/ycomb.png";
-import Button from "./Button";
 import HeroSection from "./components/hero.tsx";
 import Header from "./components/Header";
 import Staffers from "./components/staffers";
@@ -84,20 +74,20 @@ export default function App() {
   return (
     <Router>
       <Helmet>
-        <title>Archon - AI for Government</title>
-        <meta name="description" content="Archon helps government staff be more effective with AI-powered tools." />
+        <title>Archon - FedRAMP Compliance Automation</title>
+        <meta name="description" content="Archon automates FedRAMP and StateRAMP compliance for software companies, saving 10 months and $1M. Get certified 80% faster with our automated compliance tools." />
         
         {/* OpenGraph tags */}
-        <meta property="og:title" content="Archon - AI for Government" />
-        <meta property="og:description" content="Archon helps government staff be more effective with AI-powered tools." />
+        <meta property="og:title" content="Archon - FedRAMP Compliance Automation" />
+        <meta property="og:description" content="Save 10 months and $1M on FedRAMP certification. Archon automates federal software compliance so you can sell to government faster." />
         <meta property="og:image" content="/archon-og.png" />
         <meta property="og:url" content="https://archon.ai" />
         <meta property="og:type" content="website" />
         
         {/* Twitter Card tags */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Archon - AI for Government" />
-        <meta name="twitter:description" content="Archon helps government staff be more effective with AI-powered tools." />
+        <meta name="twitter:title" content="Archon - FedRAMP Compliance Automation" />
+        <meta name="twitter:description" content="Save 10 months and $1M on FedRAMP certification. Archon automates federal software compliance so you can sell to government faster." />
         <meta name="twitter:image" content="/archon-og.png" />
       </Helmet>
       <Routes>
