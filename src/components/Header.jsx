@@ -84,6 +84,12 @@ function Header() {
             >
               Documentation
             </a>
+            <Link 
+              to="/blog" 
+              className={linkClasses('/blog')}
+            >
+              Blog
+            </Link>
           </div>
           <Button 
             className={`h-11 px-8 text-sm font-light tracking-wider uppercase flex items-center justify-center ${
@@ -124,6 +130,13 @@ function Header() {
           >
             Documentation
           </a>
+          <Link 
+            to="/blog" 
+            className={`block py-2 ${linkClasses('/blog')}`}
+            onClick={() => setIsMenuOpen(false)}
+          >
+            Blog
+          </Link>
           <div className="py-2">
             <Button 
               className={`w-full h-11 text-sm font-light tracking-wider uppercase flex items-center justify-center ${

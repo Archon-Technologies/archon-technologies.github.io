@@ -331,3 +331,50 @@ html {
 .info-grid-button:hover {
   background-color: #f3f4f6;
 }
+
+.blog-section article {
+  transition: transform 0.2s ease-in-out;
+}
+
+.blog-section article:hover {
+  transform: translateY(-4px);
+}
+
+.prose {
+  max-width: 65ch;
+  margin: 0 auto;
+}
+
+.prose p {
+  margin-bottom: 1.5em;
+  line-height: 1.75;
+}
+
+.prose-invert {
+  color: #D1D5DB;
+}
+
+.prose-invert h1,
+.prose-invert h2,
+.prose-invert h3,
+.prose-invert h4 {
+  color: white;
+  font-weight: 300;
+  margin-top: 2em;
+  margin-bottom: 1em;
+}
+
+.prose-invert p {
+  margin-bottom: 1.5em;
+  line-height: 1.75;
+}
+
+.prose-invert ul,
+.prose-invert ol {
+  margin-left: 1.5em;
+  margin-bottom: 1.5em;
+}
+
+.prose-invert li {
+  margin-bottom: 0.5em;
+}

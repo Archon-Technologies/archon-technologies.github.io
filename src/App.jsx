@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Helmet } from 'react-helmet-async';
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import archonVideo from "./assets/ArchonVideo.mp4";
-import { Link } from "react-router-dom";
 import Archon from "./assets/archon.svg";
 import Capitol from "./assets/capitol-render.png";
 import Georgialogo from "./assets/georgialogo.png";
@@ -19,14 +19,16 @@ import FastTrack from "./components/FastTrack";
 import FourSteps from "./components/FourSteps";
 import Contact from "./components/contact";
 import Footer from "./components/footer";
-
+import Blog from './components/Blog';
+import BlogPost from './components/BlogPost';
+import HowItWorks from './pages/HowItWorks';
 
 export default function App() {
   const [email, setEmail] = useState("");
   const [videoLoaded, setVideoLoaded] = useState(false);
   // Instead of updating opacity continuously, we trigger a fade-out once scrolling starts.
   const [fadeOut, setFadeOut] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const videoRef = useRef(null);
 
   // Video autoplay setup remains the same.
   useEffect(() => {
@@ -80,7 +82,7 @@ export default function App() {
   }, [fadeOut]);
 
   return (
-    <>
+    <Router>
       <Helmet>
         <title>Archon - AI for Government</title>
         <meta name="description" content="Archon helps government staff be more effective with AI-powered tools." />
@@ -98,14 +100,29 @@ export default function App() {
         <meta name="twitter:description" content="Archon helps government staff be more effective with AI-powered tools." />
         <meta name="twitter:image" content="/archon-og.png" />
       </Helmet>
-      <HeroSection />
-      <Header />
-      <Staffers />
-      <InfoGrid />
-      <FastTrack />
-      <FourSteps />
-      <Contact />
+      <Routes>
+        <Route path="/how-it-works" element={<HowItWorks />} />
+        <Route path="*" element={
+          <>
+            <Header />
+            <Routes>
+              <Route path="/" element={
+                <>
+                  <HeroSection />
+                  <Staffers />
+                  <InfoGrid />
+                  <FastTrack />
+                  <FourSteps />
+                  <Contact />
+                </>
+              } />
+              <Route path="/blog" element={<Blog />} />
+              <Route path="/blog/:id" element={<BlogPost />} />
+            </Routes>
+          </>
+        } />
+      </Routes>
       <Footer />
-    </>
+    </Router>
   );
 }

@@ -8,10 +8,11 @@ import { shuffle } from 'txt-shuffle';
 const NOTION_URL = "https://archontechnologies.notion.site/17a00c5fa47f80a7aee0c10e961f30dd";
 
 function HowItWorks() {
-  const [showContent, setShowContent] = useState(false);
+  const [showContent, setShowContent] = useState(true);
 
   useEffect(() => {
-    setShowContent(true);
+    // Remove this effect since we're starting with content visible
+    // If you want to keep a fade-in effect, we can modify this approach
   }, []);
 
   return (
@@ -38,7 +39,7 @@ function HowItWorks() {
         </div>
       </nav>
 
-      <div className={`max-w-[1200px] mx-auto p-10 pt-32 transition-opacity duration-500 ${showContent ? 'opacity-100' : 'opacity-0'}`}>
+      <div className={`max-w-[1200px] mx-auto p-10 pt-32 ${showContent ? 'opacity-100' : 'opacity-0'}`}>
         <div className="text-center">
           <h1 className="text-5xl font-bold mb-8">FedRAMP, broken down:</h1>
           <p className="text-xl mb-8">So you want to sell to government. What do you do?</p>
