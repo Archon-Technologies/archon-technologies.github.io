@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
-import stateImg from "../assets/state.jpg";
-import nasaImg from "../assets/nasa.jpg";
+import stateImg from "../assets/indy_dot_art_fixed_dots.jpg";
+import nasaImg from "../assets/dot_art_fixed_dots.jpg";
 
 function InfoGrid() {
   useEffect(() => {
