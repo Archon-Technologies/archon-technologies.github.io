@@ -73,6 +73,11 @@ export default function App() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [fadeOut]);
 
+  // Get the current URL for og:url
+  const currentUrl = typeof window !== 'undefined' ? window.location.href : 'https://archon.inc';
+  const baseUrl = 'https://archon.inc';
+  const imageUrl = `${baseUrl}/archon-og.png`;
+
   return (
     <>
       <Router>
@@ -81,18 +86,29 @@ export default function App() {
           <title>Archon - FedRAMP Compliance Automation</title>
           <meta name="description" content="Archon automates FedRAMP and StateRAMP compliance for software companies, saving 10 months and $1M. Get certified 80% faster with our automated compliance tools." />
           
+          {/* Basic Meta Tags */}
+          <meta name="image" content={imageUrl} />
+          
           {/* OpenGraph tags */}
           <meta property="og:title" content="Archon - FedRAMP Compliance Automation" />
           <meta property="og:description" content="Save 10 months and $1M on FedRAMP certification. Archon automates federal software compliance so you can sell to government faster." />
-          <meta property="og:image" content="https://archon.ai/archon-og.png" />
-          <meta property="og:url" content="https://archon.ai" />
+          <meta property="og:image" content={imageUrl} />
+          <meta property="og:image:secure_url" content={imageUrl} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta property="og:image:alt" content="Archon FedRAMP Compliance Automation" />
+          <meta property="og:url" content={currentUrl} />
           <meta property="og:type" content="website" />
+          <meta property="og:site_name" content="Archon" />
           
           {/* Twitter Card tags */}
           <meta name="twitter:card" content="summary_large_image" />
           <meta name="twitter:title" content="Archon - FedRAMP Compliance Automation" />
           <meta name="twitter:description" content="Save 10 months and $1M on FedRAMP certification. Archon automates federal software compliance so you can sell to government faster." />
-          <meta name="twitter:image" content="https://archon.ai/archon-og.png" />
+          <meta name="twitter:image" content={imageUrl} />
+          
+          {/* Additional debugging meta tags */}
+          <link rel="image_src" href={imageUrl} />
         </Helmet>
         <Routes>
           <Route path="/how-it-works" element={<HowItWorks />} />
