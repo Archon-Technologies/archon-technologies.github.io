@@ -229,14 +229,38 @@ function HowItWorks() {
         </motion.div>
       </div>
 
-      <div className="flex justify-center items-center pb-20">
-        <button
-          onClick={() => window.location.href = '/book-demo'} 
-          className="font-inter bg-white text-black px-6 py-3 rounded tracking-[-0.06em] uppercase text-sm transition-colors duration-200 hover:bg-gray-200 w-fit flex items-center gap-2 border border-black mt-12"
+      <div className="max-w-[1200px] mx-auto px-6 md:px-10 pb-20">
+        <motion.div 
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+          className="text-center max-w-2xl mx-auto mt-20"
         >
-          Get Started
-        </button>
+          <motion.h2 
+            variants={itemVariants}
+            className="text-2xl md:text-3xl font-light text-gray-800 mb-4"
+          >
+            Ready to accelerate your FedRAMP journey?
+          </motion.h2>
+          <motion.p 
+            variants={itemVariants}
+            className="text-gray-600 mb-8"
+          >
+            Learn more about how Archon can help you achieve FedRAMP certification faster and more cost-effectively.
+          </motion.p>
+          <motion.div variants={itemVariants}>
+            <a
+              href={NOTION_URL}
+              target="_blank"
+              rel="noopener noreferrer" 
+              className="font-inter bg-[#0A0A0A] text-white px-8 py-4 rounded tracking-[-0.06em] uppercase text-sm transition-all duration-200 hover:bg-gray-800 hover:scale-105 w-fit mx-auto flex items-center gap-2 shadow-lg"
+            >
+              View Full Breakdown ↗
+            </a>
+          </motion.div>
+        </motion.div>
       </div>
+
     </div>
   );
 }
