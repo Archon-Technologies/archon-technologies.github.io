@@ -91,19 +91,6 @@ function Header({ initialScrolled = false }) {
                 >
                   How It Works
                 </Link>
-                <a 
-                  href="https://archon.inc/docs" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className={`text-base relative transition-all duration-200 ${
-                    isBlogPage ? 
-                      isActivePath('/docs') ? "text-white font-bold border-b-2 border-white" : "text-gray-300 hover:text-white hover:font-bold"
-                      :
-                      linkClasses('/docs')
-                  }`}
-                >
-                  Documentation
-                </a>
                 <Link 
                   to="/blog" 
                   className={`text-base relative transition-all duration-200 ${
@@ -115,6 +102,19 @@ function Header({ initialScrolled = false }) {
                 >
                   Blog
                 </Link>
+                <a 
+                  href="https://archon.inc/docs" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className={`text-base relative transition-all duration-200 ${
+                    isBlogPage ? 
+                      isActivePath('/docs') ? "text-white font-bold border-b-2 border-white" : "text-gray-300 hover:text-white hover:font-bold"
+                      :
+                      linkClasses('/docs')
+                  }`}
+                >
+                  Docs
+                </a>
               </div>
               <Button 
                 className={`h-11 px-8 text-sm font-light tracking-wider uppercase flex items-center justify-center gap-2 ${
@@ -153,7 +153,7 @@ function Header({ initialScrolled = false }) {
                 className={`block py-2 ${linkClasses('/docs')}`}
                 onClick={() => setIsMenuOpen(false)}
               >
-                Documentation
+                Docs
               </a>
               <Link 
                 to="/blog" 
