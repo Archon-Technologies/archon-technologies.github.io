@@ -85,8 +85,12 @@ export default function App() {
           <meta property="og:title" content="Archon - FedRAMP Compliance Automation" />
           <meta property="og:description" content="Save 10 months and $1M on FedRAMP certification. Archon automates federal software compliance so you can sell to government faster." />
           <meta property="og:image" content="https://archon.ai/archon-og.png" />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta property="og:image:alt" content="Archon FedRAMP Compliance Automation" />
           <meta property="og:url" content="https://archon.ai" />
           <meta property="og:type" content="website" />
+          <meta property="og:site_name" content="Archon" />
           
           {/* Twitter Card tags */}
           <meta name="twitter:card" content="summary_large_image" />
