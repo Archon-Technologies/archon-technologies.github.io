@@ -2,6 +2,7 @@ import React from 'react';
 import { useParams } from 'react-router-dom';
 import Header from './Header';
 import Footer from './footer';
+import { marked } from 'marked';
 
 const BlogPost = () => {
   const { id } = useParams();
@@ -9,31 +10,42 @@ const BlogPost = () => {
   // This would normally be fetched from an API
   const post = {
     id: 1,
-    title: "AI in Government: Transforming Public Service Delivery",
+    title: "Understanding Indiana's New StateRAMP Requirements: What Software Companies Need to Know",
     date: "2024-03-20",
-    content: `The integration of AI in government operations marks a pivotal shift in how public services are delivered. From streamlining administrative tasks to enhancing decision-making processes, AI technologies are transforming the public sector in unprecedented ways.
+    content: `The Indiana governor just issued an executive order requiring all software contractors to get a plan for **StateRAMP accreditation** by October 2025.
 
-Key areas where AI is making an impact:
+## What is StateRAMP?
 
-1. Document Processing and Management
-- Automated form processing
-- Intelligent document classification
-- Real-time data extraction
+StateRAMP is the cybersecurity framework all software companies must follow to be on a state government computer. It's nearly identical to FedRAMP (the Federal-level requirement).
 
-2. Citizen Services
-- 24/7 virtual assistants
-- Multilingual support
-- Personalized service delivery
+## Who Needs to Get StateRAMP Certified?
 
-3. Policy Analysis
-- Data-driven decision making
-- Predictive analytics
-- Impact assessment
+If you're a software company working with the state of Indiana, you need StateRAMP certification. This new requirement affects any company that:
+- Provides software or technology services to Indiana state agencies
+- Handles state government data
 
-The future of government services lies in the strategic implementation of AI technologies, ensuring both efficiency and accessibility while maintaining the highest standards of security and privacy.`,
-    author: "Sarah Chen",
-    authorTitle: "AI Policy Researcher",
-    authorImage: "https://randomuser.me/api/portraits/women/44.jpg"
+## What Does the Governor's Order Actually Do?
+
+The executive order makes **StateRAMP certification mandatory** for software vendors working with Indiana. The big deadline to know about is **October 2025** - that's when companies need to have started their compliance.
+
+## The Cost Factor: What Companies Should Expect
+
+Typically, companies spend:
+- Around **$1.5-2M** all-in on StateRAMP
+- Around **2 years** all-in for full accreditation
+
+StateRAMP is a major investment, especially for small businesses. But, it is an important accreditation to build a long-term government partnership.
+
+## What Should Companies Do Next?
+
+If you're affected by this requirement, you should start planning your StateRAMP certification process now by the October deadline. Archon offers an automated way to become StateRAMP compliant in weeks, saving 1 year of timeline and $1M+.
+
+## The Bottom Line
+
+Indiana's requirement reflects a trend towards cybersecurity requirements at the State level, with nearly 40 states requiring some form of StateRAMP. Learn more about how you can save $1M+ and 1 year of timeline, by using Archon, an automated solution for StateRAMP compliance here [LINK HERE].`,
+    author: "Sam Jung",
+    authorTitle: "Co-Founder of Archon Technologies",
+    authorImage: "https://randomuser.me/api/portraits/men/44.jpg"
   };
 
   return (
@@ -53,12 +65,11 @@ The future of government services lies in the strategic implementation of AI tec
               <p className="text-gray-400 text-sm">{post.date}</p>
             </div>
           </div>
-          <h1 className="text-4xl md:text-5xl font-light text-white mb-8">{post.title}</h1>
-          <div className="prose prose-invert max-w-none">
+          <h1 className="text-4xl md:text-5xl font-bold text-white mb-8">{post.title}</h1>
+          <div className="prose prose-invert prose-headings:font-bold prose-strong:text-blue-400 max-w-none">
             {post.content.split('\n\n').map((paragraph, index) => (
-              <p key={index} className="text-gray-300 mb-6">
-                {paragraph}
-              </p>
+              <div key={index} className="text-gray-300 mb-6"
+                   dangerouslySetInnerHTML={{ __html: marked(paragraph) }} />
             ))}
           </div>
         </div>

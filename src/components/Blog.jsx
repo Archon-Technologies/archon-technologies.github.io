@@ -5,32 +5,12 @@ const Blog = () => {
   const blogPosts = [
     {
       id: 1,
-      title: "AI in Government: Transforming Public Service Delivery",
+      title: "Understanding Indiana's New StateRAMP Requirements: What Software Companies Need to Know",
       date: "2024-03-20",
-      summary: "Explore how artificial intelligence is revolutionizing government operations and improving citizen services through automated workflows and intelligent decision support.",
-      content: `The integration of AI in government operations marks a pivotal shift in how public services are delivered. From streamlining administrative tasks to enhancing decision-making processes, AI technologies are transforming the public sector in unprecedented ways.
-
-Key areas where AI is making an impact:
-
-1. Document Processing and Management
-- Automated form processing
-- Intelligent document classification
-- Real-time data extraction
-
-2. Citizen Services
-- 24/7 virtual assistants
-- Multilingual support
-- Personalized service delivery
-
-3. Policy Analysis
-- Data-driven decision making
-- Predictive analytics
-- Impact assessment
-
-The future of government services lies in the strategic implementation of AI technologies, ensuring both efficiency and accessibility while maintaining the highest standards of security and privacy.`,
-      author: "Sarah Chen",
-      authorTitle: "AI Policy Researcher",
-      authorImage: "https://randomuser.me/api/portraits/women/44.jpg"
+      summary: "Learn about Indiana's new executive order requiring StateRAMP accreditation for software contractors by October 2025, and how to prepare your company for compliance.",
+      author: "Sam Jung",
+      authorTitle: "Co-Founder of Archon Technologies",
+      authorImage: "https://randomuser.me/api/portraits/men/44.jpg"
     }
   ];
 
