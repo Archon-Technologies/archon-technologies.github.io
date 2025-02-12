@@ -1,6 +1,5 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
-import Header from './Header';
 import Footer from './footer';
 import { marked } from 'marked';
 
@@ -9,9 +8,9 @@ const BlogPost = () => {
   
   // This would normally be fetched from an API
   const post = {
-    id: 1,
+    id: "2025-indiana-fedramp-mandate-contractors",
     title: "Understanding Indiana's New StateRAMP Requirements: What Software Companies Need to Know",
-    date: "2024-03-20",
+    date: "2025-02-11",
     content: `The Indiana governor just issued an executive order requiring all software contractors to get a plan for **StateRAMP accreditation** by October 2025.
 
 ## What is StateRAMP?
@@ -42,7 +41,7 @@ If you're affected by this requirement, you should start planning your StateRAMP
 
 ## The Bottom Line
 
-Indiana's requirement reflects a trend towards cybersecurity requirements at the State level, with nearly 40 states requiring some form of StateRAMP. Learn more about how you can save $1M+ and 1 year of timeline, by using Archon, an automated solution for StateRAMP compliance here [LINK HERE].`,
+Indiana's requirement reflects a trend towards cybersecurity requirements at the State level, with nearly 40 states requiring some form of StateRAMP. Learn more about how you can save $1M+ and 1 year of timeline, by using Archon, an automated solution for StateRAMP compliance [here](https://archon.so/stateramp).`,
     author: "Sam Jung",
     authorTitle: "Co-Founder of Archon Technologies",
     authorImage: "https://randomuser.me/api/portraits/men/44.jpg"
@@ -50,7 +49,6 @@ Indiana's requirement reflects a trend towards cybersecurity requirements at the
 
   return (
     <div className="min-h-screen bg-gray-900">
-      <Header />
       <article className="pt-32 pb-16 px-4">
         <div className="container mx-auto max-w-3xl">
           <div className="flex items-center gap-4 mb-8">
@@ -72,9 +70,32 @@ Indiana's requirement reflects a trend towards cybersecurity requirements at the
                    dangerouslySetInnerHTML={{ __html: marked(paragraph) }} />
             ))}
           </div>
+          
+          {/* Contact Card */}
+          <div className="mt-16 bg-gray-800 rounded-xl p-8">
+            <div className="flex flex-col md:flex-row items-center gap-8">
+              <img 
+                src={post.authorImage} 
+                alt={post.author}
+                className="w-24 h-24 rounded-full"
+              />
+              <div className="text-center md:text-left">
+                <h3 className="text-xl text-white font-medium mb-2">{post.author}</h3>
+                <p className="text-gray-400 mb-4">{post.authorTitle}</p>
+                <p className="text-gray-300 mb-6">Want to learn more about how Archon can help you achieve StateRAMP compliance faster and more cost-effectively?</p>
+                <a 
+                  href="mailto:sam@archon.inc?subject=StateRAMP%20Compliance%20Demo%20Request&body=Hi%20Sam%2C%0A%0AI'd%20like%20to%20learn%20more%20about%20how%20Archon%20can%20help%20with%20StateRAMP%20compliance.%0A%0ABest%20regards"
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="inline-block bg-blue-500 hover:bg-blue-600 text-white font-medium px-6 py-3 rounded-lg transition-colors duration-200"
+                >
+                  Schedule a Demo
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </article>
-      <Footer />
     </div>
   );
 };

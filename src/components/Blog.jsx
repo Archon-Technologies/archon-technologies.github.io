@@ -4,9 +4,9 @@ import { Link } from 'react-router-dom';
 const Blog = () => {
   const blogPosts = [
     {
-      id: 1,
+      id: "2025-indiana-fedramp-mandate-contractors",
       title: "Understanding Indiana's New StateRAMP Requirements: What Software Companies Need to Know",
-      date: "2024-03-20",
+      date: "2025-02-11",
       summary: "Learn about Indiana's new executive order requiring StateRAMP accreditation for software contractors by October 2025, and how to prepare your company for compliance.",
       author: "Sam Jung",
       authorTitle: "Co-Founder of Archon Technologies",
