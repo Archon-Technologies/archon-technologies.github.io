@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import stateImg from "../assets/indy_dot_art_fixed_dots.jpg";
 import nasaImg from "../assets/dot_art_fixed_dots.jpg";
+import Button from "../Button";
 
 function InfoGrid() {
   useEffect(() => {
@@ -47,21 +48,19 @@ function InfoGrid() {
           </div>
         </div>
 
-        <div className="md:col-span-3 order-2 md:order-1 bg-[#1E1E1E] rounded-lg fade-in h-[auto] md:h-[280px]">
-          <div className="h-full px-8 py-12 md:py-8 flex flex-col justify-center">
-            <h2 className="font-inter text-white text-[36px] md:text-[42px] font-light tracking-[-0.06em] mb-4 leading-tight">
-              Why sell to federal?
-            </h2>
-            <p className="font-inter text-white text-xl tracking-[-0.06em] mb-6 leading-relaxed">
-              The government's IT purchases account for 20% of the U.S. software market. Any defense contractor seeking to utilize third-party software must ensure that all downstream vendors are also FedRAMP compliant.
-            </p>
-            <button 
-              onClick={() => window.location.href = 'https://archontechnologies.notion.site/17a00c5fa47f80a7aee0c10e961f30dd'} 
-              className="font-inter bg-white text-black px-6 py-3 rounded tracking-[-0.06em] uppercase text-sm transition-colors duration-200 hover:bg-gray-200 w-fit"
-            >
-              Find your timeline
-            </button>
-          </div>
+        <div className="md:col-span-3 order-2 md:order-1 bg-[#1E1E1E] p-8 rounded-lg fade-in flex flex-col justify-center h-[320px] md:h-[340px]">
+          <h2 className="font-inter text-white text-[36px] md:text-[42px] font-light tracking-[-0.06em] mb-2 leading-tight">
+            Why sell to federal?
+          </h2>
+          <p className="font-inter text-white text-xl tracking-[-0.06em] mb-6 leading-relaxed">
+            The government's IT purchases account for 20% of the U.S. software market. Any defense contractor seeking to utilize third-party software must ensure that all downstream vendors are also FedRAMP compliant.
+          </p>
+          <Button 
+            className="font-inter bg-white text-black px-6 py-3 rounded tracking-[-0.06em] uppercase text-sm transition-colors duration-200 hover:bg-gray-200 w-fit flex items-center gap-2"
+            url="https://archontechnologies.notion.site/17a00c5fa47f80a7aee0c10e961f30dd"
+          >
+            <span>Find your timeline</span>
+          </Button>
         </div>
 
         {/* Row 2 */}
@@ -75,21 +74,19 @@ function InfoGrid() {
           </div>
         </div>
 
-        <div className="md:col-span-3 order-4 bg-[#1E1E1E] rounded-lg fade-in h-[auto] md:h-[280px]">
-          <div className="h-full px-8 py-12 md:py-8 flex flex-col justify-center">
-            <h2 className="font-inter text-white text-[36px] md:text-[42px] font-light tracking-[-0.06em] mb-4 leading-tight">
-              Becoming StateRAMP Compliant
-            </h2>
-            <p className="font-inter text-white text-xl tracking-[-0.06em] mb-6 leading-relaxed">
-              Nearly 40 states require StateRAMP certification for all software vendors. StateRAMP requirements are nearly equivalent to FedRAMP and required to do business with these states. Learn more about what it takes to satisfy these requirements.
-            </p>
-            <button 
-              onClick={() => window.location.href = 'https://archontechnologies.notion.site/17a00c5fa47f80a7aee0c10e961f30dd'} 
-              className="font-inter bg-white text-black px-6 py-3 rounded tracking-[-0.06em] uppercase text-sm transition-colors duration-200 hover:bg-gray-200 w-fit"
-            >
-              Book a consultation
-            </button>
-          </div>
+        <div className="md:col-span-3 order-4 bg-[#1E1E1E] p-8 rounded-lg fade-in flex flex-col justify-center h-[320px] md:h-[340px]">
+          <h2 className="font-inter text-white text-[36px] md:text-[42px] font-light tracking-[-0.06em] mb-2 leading-tight">
+            Becoming StateRAMP Compliant
+          </h2>
+          <p className="font-inter text-white text-xl tracking-[-0.06em] mb-6 leading-relaxed">
+            Nearly 40 states require StateRAMP certification for all software vendors. StateRAMP requirements are nearly equivalent to FedRAMP and required to do business with these states. Learn more about what it takes to satisfy these requirements.
+          </p>
+          <Button 
+            className="font-inter bg-white text-black px-6 py-3 rounded tracking-[-0.06em] uppercase text-sm transition-colors duration-200 hover:bg-gray-200 w-fit flex items-center gap-2"
+            url="https://archontechnologies.notion.site/17a00c5fa47f80a7aee0c10e961f30dd"
+          >
+            <span>Book a consultation</span>
+          </Button>
         </div>
       </div>
     </div>

@@ -247,7 +247,7 @@ function WhyArchon() {
                 <p className="md:text-right text-gray-300">
                   San Francisco, CA<br />
                   (628) 268-5792<br />
-                  inquiries@getarchon.com
+                  inquiries@archon.inc
                 </p>
               </div>
             </div>
