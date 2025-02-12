@@ -52,7 +52,10 @@ function InfoGrid() {
           <p className="font-inter text-white text-xl tracking-[-0.06em] mb-6 leading-relaxed">
             The government's IT purchases account for 20% of the U.S. software market. Any defense contractor seeking to utilize third-party software must ensure that all downstream vendors are also FedRAMP compliant.
           </p>
-          <button className="font-inter bg-white text-black px-6 py-3 rounded tracking-[-0.06em] uppercase text-sm transition-colors duration-200 hover:bg-gray-200 w-fit">
+          <button 
+            onClick={() => window.location.href = 'https://archontechnologies.notion.site/17a00c5fa47f80a7aee0c10e961f30dd'} 
+            className="font-inter bg-white text-black px-6 py-3 rounded tracking-[-0.06em] uppercase text-sm transition-colors duration-200 hover:bg-gray-200 w-fit"
+          >
             Find your timeline
           </button>
         </div>
@@ -73,7 +76,10 @@ function InfoGrid() {
           <p className="font-inter text-white text-xl tracking-[-0.06em] mb-6 leading-relaxed">
             Nearly 40 states require StateRAMP certification for all software vendors. StateRAMP requirements are nearly equivalent to FedRAMP and required to do business with these states. Learn more about what it takes to satisfy these requirements.
           </p>
-          <button className="font-inter bg-white text-black px-6 py-3 rounded tracking-[-0.06em] uppercase text-sm transition-colors duration-200 hover:bg-gray-200 w-fit">
+          <button 
+            onClick={() => window.location.href = 'https://archontechnologies.notion.site/17a00c5fa47f80a7aee0c10e961f30dd'} 
+            className="font-inter bg-white text-black px-6 py-3 rounded tracking-[-0.06em] uppercase text-sm transition-colors duration-200 hover:bg-gray-200 w-fit"
+          >
             Book a consultation
           </button>
         </div>

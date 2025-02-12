@@ -37,9 +37,9 @@ function Header() {
     transition-all
     duration-200
     ${scrolled ? 
-      isActivePath(path) ? "text-white font-bold" : "text-gray-300 hover:text-white hover:font-bold" 
+      isActivePath(path) ? "text-white font-bold border-b-2 border-white" : "text-gray-300 hover:text-white hover:font-bold" 
       : 
-      isActivePath(path) ? "text-white font-bold" : "text-gray-300 hover:text-white hover:font-bold"
+      isActivePath(path) ? "text-white font-bold border-b-2 border-white" : "text-gray-300 hover:text-white hover:font-bold"
     }
   `;
 
