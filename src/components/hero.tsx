@@ -67,18 +67,24 @@ export default function HeroSection() {
   }, [])
 
   useEffect(() => {
-    // Skip scroll handling if input is focused on mobile
-    if (isInputFocused && window.innerWidth <= 768) return
+    // Skip scroll handling completely if input is focused on mobile
+    if (isInputFocused && window.innerWidth <= 768) {
+      setScrollOpacity(1); // Force full opacity when input is focused on mobile
+      return;
+    }
     
     const handleScroll = () => {
-      const scrollPosition = window.scrollY
-      const opacity = Math.max(0, 1 - (scrollPosition / 400))
-      setScrollOpacity(opacity)
-    }
+      // Only update opacity if not focused on input (mobile)
+      if (!(isInputFocused && window.innerWidth <= 768)) {
+        const scrollPosition = window.scrollY;
+        const opacity = Math.max(0, 1 - (scrollPosition / 400));
+        setScrollOpacity(opacity);
+      }
+    };
 
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [isInputFocused])
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [isInputFocused]);
 
   return (
     <div className="relative h-screen w-full overflow-hidden">
@@ -147,7 +153,12 @@ export default function HeroSection() {
         </div>
 
         {/* Bottom Content - Glossy Container */}
-        <div className="w-full bg-[#646464]/37 backdrop-blur-[12px] border-t border-white" style={{ opacity: scrollOpacity }}>
+        <div 
+          className="w-full bg-[#646464]/37 backdrop-blur-[12px] border-t border-white" 
+          style={{ 
+            opacity: isInputFocused && window.innerWidth <= 768 ? 1 : scrollOpacity
+          }}
+        >
           <div className="max-w-[94vw] mx-auto px-4 sm:px-6 py-8 sm:py-6">
             <div className="w-full flex flex-col md:flex-row justify-between items-center gap-6">
               <div className="text-white text-3xl md:text-[32px] lg:text-[40px] font-sans max-w-2xl text-center md:text-left leading-tight">
