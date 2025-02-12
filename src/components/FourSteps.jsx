@@ -115,7 +115,6 @@ function FourSteps() {
             <Link to="/how-it-works">
               <Button className="font-inter text-sm md:text-base px-3 py-1.5 md:px-4 md:py-2 bg-gray-900 hover:bg-gray-800 text-gray-100 flex items-center gap-2">
                 <span>LEARN MORE</span>
-                <span className="font-sans">↗</span>
               </Button>
             </Link>
           </motion.div>

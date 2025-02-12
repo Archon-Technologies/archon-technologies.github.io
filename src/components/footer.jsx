@@ -60,10 +60,10 @@ export default function Footer() {
                 (628) 268-5792
               </a>
               <a 
-                href="mailto:inquiries@getarchon.com" 
+                href="mailto:inquiries@archon.inc" 
                 className="block text-white/70 hover:text-white/80 transition-colors font-inter text-sm"
               >
-                inquiries@getarchon.com
+                inquiries@archon.inc
               </a>
             </div>
           </div>
