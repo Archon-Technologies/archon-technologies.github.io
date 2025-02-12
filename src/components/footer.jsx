@@ -28,12 +28,14 @@ export default function Footer() {
               >
                 Documentation
               </Link>
-              <Link 
-                to="/book-demo" 
+              <a 
+                href="https://archontechnologies.notion.site/17a00c5fa47f80a7aee0c10e961f30dd"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-white hover:text-white/80 transition-colors font-inter"
               >
                 Book a Demo
-              </Link>
+              </a>
             </div>
           </div>
 
