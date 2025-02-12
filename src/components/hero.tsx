@@ -1,6 +1,22 @@
 import React, { useState, useEffect, useRef } from "react"
 import archonVideo from "../assets/ArchonVideo.mp4"
 
+const NoiseFilter = () => (
+  <svg className="absolute w-0 h-0">
+    <defs>
+      <filter id="noise">
+        <feTurbulence 
+          type="fractalNoise" 
+          baseFrequency="0.80"
+          numOctaves="4" 
+          stitchTiles="stitch"
+        />
+        <feColorMatrix type="saturate" values="0"/>
+      </filter>
+    </defs>
+  </svg>
+);
+
 export default function HeroSection() {
   const [email, setEmail] = useState("")
   const [videoLoaded, setVideoLoaded] = useState(false)
@@ -62,6 +78,8 @@ export default function HeroSection() {
 
   return (
     <div className="relative h-screen w-full overflow-hidden">
+      <NoiseFilter />
+      
       {/* Video Background */}
       {!videoLoaded && (
         <div className="absolute top-0 left-0 w-full h-full bg-gray-900" />
@@ -79,8 +97,31 @@ export default function HeroSection() {
         Your browser does not support the video tag.
       </video>
 
-      {/* Overlay */}
-      <div className="absolute top-0 left-0 w-full h-full bg-black/60" style={{ opacity: scrollOpacity }} />
+      {/* Dark Overlay */}
+      <div 
+        className="absolute top-0 left-0 w-full h-full bg-black/70"
+        style={{ opacity: scrollOpacity }} 
+      />
+
+      {/* Noise Overlay */}
+      <div 
+        className="absolute top-0 left-0 w-full h-full mix-blend-overlay pointer-events-none"
+        style={{ 
+          opacity: scrollOpacity * 0.4,
+          filter: 'url(#noise)',
+          transform: 'scale(1.5)', // Makes the noise pattern less repetitive
+        }}
+      />
+
+      {/* Additional Noise Layer */}
+      <div 
+        className="absolute top-0 left-0 w-full h-full mix-blend-soft-light pointer-events-none"
+        style={{ 
+          opacity: scrollOpacity * 0.3,
+          filter: 'url(#noise)',
+          transform: 'scale(2)', // Different scale for variety
+        }}
+      />
 
       {/* White Fade Overlay */}
       <div 
