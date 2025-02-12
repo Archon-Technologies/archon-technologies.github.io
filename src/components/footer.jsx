@@ -23,7 +23,7 @@ export default function Footer() {
                 How it Works
               </Link>
               <Link 
-                to="/documentation" 
+                to="/docs/Getting%20Started/Overview" 
                 className="text-white hover:text-white/80 transition-colors font-inter"
               >
                 Documentation
