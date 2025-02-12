@@ -1,7 +1,6 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
-import Footer from './footer';
 import Header from './Header';
 import Markdown from 'markdown-to-jsx';
 import indianaImage from '../assets/blog/indiana-stateramp-requirements.jpg';
@@ -180,21 +179,30 @@ Indiana's requirement reflects a trend towards cybersecurity requirements at the
                 <div className="text-center md:text-left w-full">
                   <h2 className="text-xl font-semibold mb-4">Get Expert Help with StateRAMP Compliance</h2>
                   <p className="text-gray-900 mb-6">Want to learn more about how Archon can help you achieve StateRAMP compliance faster and more cost-effectively?</p>
-                  <form className="flex flex-col md:flex-row gap-4" action="/api/subscribe" method="POST">
+                  <form 
+                    className="flex flex-col md:flex-row gap-4" 
+                    action="https://formspree.io/f/mbldazlg" 
+                    method="POST"
+                  >
                     <input
                       type="email"
                       name="email"
                       placeholder="your@email.com"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="h-12 px-6 bg-white text-black placeholder:text-gray-500 border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-200 transition-all w-full md:w-[280px]"
+                      className="h-12 px-6 bg-white text-black placeholder:text-gray-500 border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-200 transition-all flex-1 md:max-w-[350px]"
                       required
+                    />
+                    <input 
+                      type="hidden" 
+                      name="source" 
+                      value={`Blog Post: ${post.id}`} 
                     />
                     <button
                       type="submit"
-                      className="h-12 px-10 bg-white text-black rounded-md hover:bg-gray-100 transition-colors font-light tracking-wider uppercase font-inter w-full md:w-[200px] whitespace-nowrap border border-gray-200"
+                      className="h-12 px-12 bg-white text-black rounded-md hover:bg-gray-100 transition-colors font-light tracking-wider uppercase font-inter border border-gray-200 whitespace-nowrap flex items-center justify-center"
                     >
-                      Book a Demo
+                      Free Consultation
                     </button>
                   </form>
                 </div>
@@ -203,7 +211,6 @@ Indiana's requirement reflects a trend towards cybersecurity requirements at the
           </div>
         </article>
       </main>
-      <Footer />
     </div>
   );
 };
