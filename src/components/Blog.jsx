@@ -8,6 +8,8 @@ const Blog = () => {
       id: "2025-indiana-fedramp-mandate-contractors",
       title: "Understanding Indiana's New StateRAMP Requirements: What Software Companies Need to Know",
       date: "2025-02-11",
+      image: "https://images.unsplash.com/photo-1593096966468-c7869f66def9?q=80&w=1738&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      imageAlt: "Indiana State Capitol building with digital overlay representing cybersecurity",
       summary: "Learn about Indiana's new executive order requiring StateRAMP accreditation for software contractors by October 2025, and how to prepare your company for compliance.",
       author: "Archon Technical Staff"
     }
@@ -44,32 +46,45 @@ const Blog = () => {
             <div className="grid grid-cols-1 gap-8">
               {blogPosts.map((post) => (
                 <article key={post.id} className="bg-white shadow-sm border border-gray-100 rounded-xl overflow-hidden hover:shadow-md transition-all duration-300">
-                  <Link to={`/blog/${post.id}`} className="block p-8">
-                    <div className="flex items-center gap-4 mb-4">
-                      <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
-                          <span className="text-blue-600 text-sm font-medium">
-                            {post.author.split(' ').map(word => word[0]).join('')}
-                          </span>
+                  <Link to={`/blog/${post.id}`} className="block">
+                    <div className="flex flex-col md:flex-row h-full">
+                      {post.image && (
+                        <div className="md:w-1/3 relative">
+                          <img 
+                            src={post.image} 
+                            alt={post.imageAlt} 
+                            className="w-full h-full object-cover absolute inset-0"
+                          />
                         </div>
-                        <h3 className="text-gray-900 font-medium">{post.author}</h3>
-                        <span className="text-gray-400 mx-2">•</span>
-                        <time className="text-gray-500 text-sm" dateTime={post.date}>
-                          {new Date(post.date).toLocaleDateString('en-US', {
-                            month: 'long',
-                            day: 'numeric',
-                            year: 'numeric'
-                          })}
-                        </time>
+                      )}
+                      <div className="md:w-2/3 p-8">
+                        <div className="flex items-center gap-4 mb-4">
+                          <div className="flex items-center gap-2">
+                            <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
+                              <span className="text-blue-600 text-sm font-medium">
+                                {post.author.split(' ').map(word => word[0]).join('')}
+                              </span>
+                            </div>
+                            <h3 className="text-gray-900 font-medium">{post.author}</h3>
+                            <span className="text-gray-400 mx-2">•</span>
+                            <time className="text-gray-500 text-sm" dateTime={post.date}>
+                              {new Date(post.date).toLocaleDateString('en-US', {
+                                month: 'long',
+                                day: 'numeric',
+                                year: 'numeric'
+                              })}
+                            </time>
+                          </div>
+                        </div>
+                        <h2 className="text-2xl font-light text-gray-900 mb-4">{post.title}</h2>
+                        <p className="text-gray-600 mb-4 leading-relaxed">{post.summary}</p>
+                        <div className="flex items-center text-blue-600 font-medium">
+                          <span>Read Article</span>
+                          <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                          </svg>
+                        </div>
                       </div>
-                    </div>
-                    <h2 className="text-2xl font-light text-gray-900 mb-4">{post.title}</h2>
-                    <p className="text-gray-600 mb-4 leading-relaxed">{post.summary}</p>
-                    <div className="flex items-center text-blue-600 font-medium">
-                      <span>Read Article</span>
-                      <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                      </svg>
                     </div>
                   </Link>
                 </article>

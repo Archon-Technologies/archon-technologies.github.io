@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import Footer from './footer';
 import Header from './Header';
 import Markdown from 'markdown-to-jsx';
+import indianaImage from '../assets/blog/indiana-stateramp-requirements.jpg';
 
 const BlogPost = () => {
   const { id } = useParams();
@@ -31,6 +32,8 @@ const BlogPost = () => {
     id: "2025-indiana-fedramp-mandate-contractors",
     title: "Understanding Indiana's New StateRAMP Requirements: What Software Companies Need to Know",
     date: "2025-02-11",
+    image: "https://images.unsplash.com/photo-1593096966468-c7869f66def9?q=80&w=1738&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    imageAlt: "Indiana State Capitol building with digital overlay representing cybersecurity",
     content: `The Indiana governor just issued an executive order requiring all software contractors to get a plan for **StateRAMP accreditation** by October 2025.
 
 ## What is StateRAMP?
@@ -69,15 +72,47 @@ Indiana's requirement reflects a trend towards cybersecurity requirements at the
   return (
     <div className="min-h-screen bg-white">
       <Header initialScrolled={true} />
-      <article className="pt-32 pb-16 px-4">
-        <div className="container mx-auto max-w-3xl">
-          <div className="flex items-center gap-4 mb-8">
-            <div>
-              <h3 className="text-gray-900 font-medium">{post.author}</h3>
-              <p className="text-gray-500 text-sm">{post.date}</p>
+      
+      {/* Updated article structure */}
+      <article>
+        {/* Hero section with full-width image and overlay */}
+        <div className="relative h-[60vh] min-h-[500px] w-full">
+          {post.image && (
+            <>
+              <div className="absolute inset-0">
+                <img 
+                  src={post.image} 
+                  alt={post.imageAlt} 
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-b from-black/50 to-black/80" />
+              </div>
+            </>
+          )}
+          
+          {/* Content overlay */}
+          <div className="absolute inset-0 flex items-end">
+            <div className="container mx-auto max-w-4xl px-4 pb-16">
+              <div className="text-white">
+                <h1 className="text-4xl md:text-5xl font-bold leading-tight mb-6">{post.title}</h1>
+                <div className="flex items-center gap-3 text-gray-200">
+                  <span className="font-medium">{post.author}</span>
+                  <span className="text-gray-400">•</span>
+                  <time className="text-gray-400" dateTime={post.date}>
+                    {new Date(post.date).toLocaleDateString('en-US', {
+                      year: 'numeric',
+                      month: 'long',
+                      day: 'numeric'
+                    })}
+                  </time>
+                </div>
+              </div>
             </div>
           </div>
-          <h1 className="text-4xl md:text-4xl font-bold text-gray-900 mb-8">{post.title}</h1>
+        </div>
+
+        {/* Article content */}
+        <div className="container mx-auto max-w-3xl px-4 py-16">
           <div className="prose prose-gray max-w-none">
             <Markdown options={options}>{post.content}</Markdown>
           </div>

@@ -13,6 +13,7 @@ import Blog from './components/Blog';
 import BlogPost from './components/BlogPost';
 import HowItWorks from './pages/HowItWorks';
 import BookDemo from './pages/book-demo';
+import ScrollToTop from './components/ScrollToTop';
 
 export default function App() {
   const [email, setEmail] = useState("");
@@ -74,6 +75,7 @@ export default function App() {
 
   return (
     <Router>
+      <ScrollToTop />
       <Helmet>
         <title>Archon - FedRAMP Compliance Automation</title>
         <meta name="description" content="Archon automates FedRAMP and StateRAMP compliance for software companies, saving 10 months and $1M. Get certified 80% faster with our automated compliance tools." />
