@@ -229,19 +229,14 @@ function HowItWorks() {
         </motion.div>
       </div>
 
-      <section className="bg-gradient-to-br from-gray-900 to-gray-800 text-white relative overflow-hidden mt-20">
-        <div className="max-w-[1200px] mx-auto p-10 flex flex-col items-center justify-center">
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-6">
-            <span className="text-primary">&gt;</span>Inspire American Innovation
-          </h2>
-          <p className="text-center text-gray-300 max-w-2xl mb-8">
-            Improve government efficiency and contribute the latest innovations to our nation.
-          </p>
-          <Button className="bg-primary hover:bg-primary/80 transition-colors" url="/form">
-            Get started now
-          </Button>
-        </div>
-      </section>
+      <div className="flex justify-center items-center pb-20">
+        <button
+          onClick={() => window.location.href = '/book-demo'} 
+          className="font-inter bg-white text-black px-6 py-3 rounded tracking-[-0.06em] uppercase text-sm transition-colors duration-200 hover:bg-gray-200 w-fit flex items-center gap-2 border border-black mt-12"
+        >
+          Get Started
+        </button>
+      </div>
     </div>
   );
 }

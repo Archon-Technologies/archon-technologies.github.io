@@ -1,10 +1,30 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
 import Footer from './footer';
-import { marked } from 'marked';
+import Header from './Header';
+import Markdown from 'markdown-to-jsx';
 
 const BlogPost = () => {
   const { id } = useParams();
+  const [email, setEmail] = React.useState('');
+  
+  // Custom components for markdown rendering
+  const options = {
+    overrides: {
+      h2: {
+        component: ({ children }) => <h2 className="text-3xl font-semibold text-gray-900 mt-12 mb-6">{children}</h2>
+      },
+      strong: {
+        component: ({ children }) => <strong className="font-semibold">{children}</strong>
+      },
+      ul: {
+        component: ({ children }) => <ul className="list-disc pl-6 space-y-2 mb-6">{children}</ul>
+      },
+      li: {
+        component: ({ children }) => <li className="text-gray-700">{children}</li>
+      }
+    }
+  };
   
   // This would normally be fetched from an API
   const post = {
@@ -20,8 +40,9 @@ StateRAMP is the cybersecurity framework all software companies must follow to b
 ## Who Needs to Get StateRAMP Certified?
 
 If you're a software company working with the state of Indiana, you need StateRAMP certification. This new requirement affects any company that:
-- Provides software or technology services to Indiana state agencies
-- Handles state government data
+
+* Provides software or technology services to Indiana state agencies
+* Handles state government data
 
 ## What Does the Governor's Order Actually Do?
 
@@ -30,10 +51,10 @@ The executive order makes **StateRAMP certification mandatory** for software ven
 ## The Cost Factor: What Companies Should Expect
 
 Typically, companies spend:
-- Around **$1.5-2M** all-in on StateRAMP
-- Around **2 years** all-in for full accreditation
 
-StateRAMP is a major investment, especially for small businesses. But, it is an important accreditation to build a long-term government partnership.
+* Around **$1.5-2M** all-in on StateRAMP
+* Around **2 years** all-in for full accreditation
+* StateRAMP is a major investment, especially for small businesses. But, it is an important accreditation to build a long-term government partnership.
 
 ## What Should Companies Do Next?
 
@@ -41,56 +62,48 @@ If you're affected by this requirement, you should start planning your StateRAMP
 
 ## The Bottom Line
 
-Indiana's requirement reflects a trend towards cybersecurity requirements at the State level, with nearly 40 states requiring some form of StateRAMP. Learn more about how you can save $1M+ and 1 year of timeline, by using Archon, an automated solution for StateRAMP compliance [here](https://archon.so/stateramp).`,
-    author: "Sam Jung",
-    authorTitle: "Co-Founder of Archon Technologies",
-    authorImage: "https://randomuser.me/api/portraits/men/44.jpg"
+Indiana's requirement reflects a trend towards cybersecurity requirements at the State level, with nearly 40 states requiring some form of StateRAMP.`,
+    author: "Archon Technical Staff"
   };
 
   return (
-    <div className="min-h-screen bg-gray-900">
+    <div className="min-h-screen bg-white">
+      <Header initialScrolled={true} />
       <article className="pt-32 pb-16 px-4">
         <div className="container mx-auto max-w-3xl">
           <div className="flex items-center gap-4 mb-8">
-            <img 
-              src={post.authorImage} 
-              alt={post.author}
-              className="w-16 h-16 rounded-full"
-            />
             <div>
-              <h3 className="text-white font-medium">{post.author}</h3>
-              <p className="text-gray-400">{post.authorTitle}</p>
-              <p className="text-gray-400 text-sm">{post.date}</p>
+              <h3 className="text-gray-900 font-medium">{post.author}</h3>
+              <p className="text-gray-500 text-sm">{post.date}</p>
             </div>
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-8">{post.title}</h1>
-          <div className="prose prose-invert prose-headings:font-bold prose-strong:text-blue-400 max-w-none">
-            {post.content.split('\n\n').map((paragraph, index) => (
-              <div key={index} className="text-gray-300 mb-6"
-                   dangerouslySetInnerHTML={{ __html: marked(paragraph) }} />
-            ))}
+          <h1 className="text-4xl md:text-4xl font-bold text-gray-900 mb-8">{post.title}</h1>
+          <div className="prose prose-gray max-w-none">
+            <Markdown options={options}>{post.content}</Markdown>
           </div>
           
           {/* Contact Card */}
-          <div className="mt-16 bg-gray-800 rounded-xl p-8">
+          <div className="mt-16 bg-gray-200 rounded-xl p-8">
             <div className="flex flex-col md:flex-row items-center gap-8">
-              <img 
-                src={post.authorImage} 
-                alt={post.author}
-                className="w-24 h-24 rounded-full"
-              />
-              <div className="text-center md:text-left">
-                <h3 className="text-xl text-white font-medium mb-2">{post.author}</h3>
-                <p className="text-gray-400 mb-4">{post.authorTitle}</p>
-                <p className="text-gray-300 mb-6">Want to learn more about how Archon can help you achieve StateRAMP compliance faster and more cost-effectively?</p>
-                <a 
-                  href="mailto:sam@archon.inc?subject=StateRAMP%20Compliance%20Demo%20Request&body=Hi%20Sam%2C%0A%0AI'd%20like%20to%20learn%20more%20about%20how%20Archon%20can%20help%20with%20StateRAMP%20compliance.%0A%0ABest%20regards"
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="inline-block bg-blue-500 hover:bg-blue-600 text-white font-medium px-6 py-3 rounded-lg transition-colors duration-200"
-                >
-                  Schedule a Demo
-                </a>
+              <div className="text-center md:text-left w-full">
+                <p className="text-gray-900 mb-6">Want to learn more about how Archon can help you achieve StateRAMP compliance faster and more cost-effectively?</p>
+                <form className="flex flex-col md:flex-row gap-4">
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder="your@email.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="h-12 px-6 bg-white text-black placeholder:text-gray-500 border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-gray-200 transition-all w-full md:w-[280px]"
+                    required
+                  />
+                  <button
+                    type="submit"
+                    className="h-12 px-10 bg-white text-black rounded-md hover:bg-gray-100 transition-colors font-light tracking-wider uppercase font-inter w-full md:w-[200px] whitespace-nowrap border border-gray-200"
+                  >
+                    Book a Demo
+                  </button>
+                </form>
               </div>
             </div>
           </div>

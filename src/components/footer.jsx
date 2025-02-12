@@ -13,11 +13,6 @@ export default function Footer() {
             <img src={YComb} alt="Y Combinator" className="h-5" />
           </div>
 
-          {/* Mission Statement */}
-          <div className="text-white/90 font-inter max-w-xl">
-            We're on a mission to reshape the way our government uses software.
-          </div>
-
           {/* Navigation Links */}
           <div className="flex flex-col md:flex-row md:items-center md:justify-between">
             <div className="flex flex-col md:flex-row md:items-center space-y-4 md:space-y-0 md:space-x-8">
@@ -47,6 +42,9 @@ export default function Footer() {
             <div className="space-y-4 mb-6 md:mb-0">
               <div className="text-white/70 font-inter text-sm">
                 © 2025 Archon Technologies
+              </div>
+              <div className="text-white/70 font-inter text-sm">
+                We're on a mission to reshape the way our government uses software.
               </div>
             </div>
             

@@ -67,7 +67,7 @@ function FourSteps() {
               Four Steps to FedRAMP
             </h2>
             <p className="font-inter text-[16px] sm:text-[18px] md:text-[20px] lg:text-[25px] tracking-[-0.06em] text-gray-600 mb-6">
-              Archon handles mandatory federal software compliance (called FedRAMP) so you don't have to.
+              Archon handles mandatory federal software compliance so you don't have to.
             </p>
             <Link to="/how-it-works">
               <Button className="font-inter text-sm md:text-base px-3 py-1.5 md:px-4 md:py-2 bg-gray-900 hover:bg-gray-800 text-gray-100 flex items-center gap-2">

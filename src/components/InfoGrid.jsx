@@ -50,10 +50,10 @@ function InfoGrid() {
 
         <div className="md:col-span-3 order-2 md:order-1 bg-[#1E1E1E] p-8 rounded-lg fade-in flex flex-col justify-center h-[320px] md:h-[340px]">
           <h2 className="font-inter text-white text-[36px] md:text-[42px] font-light tracking-[-0.06em] mb-2 leading-tight">
-            Why sell to federal?
+            Why get FedRAMP?
           </h2>
           <p className="font-inter text-white text-xl tracking-[-0.06em] mb-6 leading-relaxed">
-            The government's IT purchases account for 20% of the U.S. software market. Any defense contractor seeking to utilize third-party software must ensure that all downstream vendors are also FedRAMP compliant.
+            The government's IT purchases account for 20% of the U.S. software market. FedRAMP is the government's version of SOC 2. To deliver software to the government, or any defense contractor, you must be FedRAMP compliant.
           </p>
           <Button 
             className="font-inter bg-white text-black px-6 py-3 rounded tracking-[-0.06em] uppercase text-sm transition-colors duration-200 hover:bg-gray-200 w-fit flex items-center gap-2"
@@ -79,7 +79,7 @@ function InfoGrid() {
             Becoming StateRAMP Compliant
           </h2>
           <p className="font-inter text-white text-xl tracking-[-0.06em] mb-6 leading-relaxed">
-            Nearly 40 states require StateRAMP certification for all software vendors. StateRAMP requirements are nearly equivalent to FedRAMP and required to do business with these states. Learn more about what it takes to satisfy these requirements.
+            Nearly 40 states require StateRAMP certification for all software vendors. StateRAMP requirements are almost equivalent to FedRAMP and required to do business with these states.
           </p>
           <Button 
             className="font-inter bg-white text-black px-6 py-3 rounded tracking-[-0.06em] uppercase text-sm transition-colors duration-200 hover:bg-gray-200 w-fit flex items-center gap-2"

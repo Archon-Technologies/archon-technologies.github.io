@@ -12,6 +12,7 @@ import Footer from "./components/footer";
 import Blog from './components/Blog';
 import BlogPost from './components/BlogPost';
 import HowItWorks from './pages/HowItWorks';
+import BookDemo from './pages/book-demo';
 
 export default function App() {
   const [email, setEmail] = useState("");
@@ -92,6 +93,7 @@ export default function App() {
       </Helmet>
       <Routes>
         <Route path="/how-it-works" element={<HowItWorks />} />
+        <Route path="/book-demo" element={<BookDemo />} />
         <Route path="*" element={
           <>
             <Header />

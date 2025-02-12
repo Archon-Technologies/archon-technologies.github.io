@@ -6,12 +6,16 @@ import Button from "../Button";
 
 const NOTION_URL = "https://archontechnologies.notion.site/17a00c5fa47f80a7aee0c10e961f30dd";
 
-function Header() {
-  const [scrolled, setScrolled] = useState(false);
+function Header({ initialScrolled = false }) {
+  const [scrolled, setScrolled] = useState(initialScrolled);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
 
+  const isBlogPage = location.pathname.startsWith('/blog');
+
   useEffect(() => {
+    if (initialScrolled) return;
+
     const handleScroll = () => {
       const isScrolled = window.scrollY > 0;
       setScrolled(isScrolled);
@@ -19,7 +23,7 @@ function Header() {
 
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [initialScrolled]);
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -44,8 +48,9 @@ function Header() {
   `;
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-      scrolled ? "bg-gray-900/80 backdrop-blur-xl shadow-sm mx-4 mt-4 rounded-2xl" : "bg-transparent"
+    <nav className={`fixed top-0 left-0 right-0 z-50 ${
+      isBlogPage ? "bg-gray-900/60 backdrop-blur-xl mx-4 mt-4 rounded-2xl" : 
+      `transition-all duration-300 ${scrolled ? "bg-gray-900/80 backdrop-blur-xl shadow-sm mx-4 mt-4 rounded-2xl" : "bg-transparent"}`
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between">
         <Link to="/" className="flex-shrink-0">
@@ -69,10 +74,14 @@ function Header() {
         {/* Desktop navigation */}
         <div className="hidden md:flex items-center gap-8 md:gap-10">
           <div className="flex items-center gap-10 font-inter">
-
             <Link 
               to="/how-it-works" 
-              className={linkClasses('/how-it-works')}
+              className={`text-base relative transition-all duration-200 ${
+                isBlogPage ? 
+                  isActivePath('/how-it-works') ? "text-white font-bold border-b-2 border-white" : "text-gray-300 hover:text-white hover:font-bold"
+                  :
+                  linkClasses('/how-it-works')
+              }`}
             >
               How It Works
             </Link>
@@ -80,13 +89,23 @@ function Header() {
               href="https://archon.inc/docs" 
               target="_blank" 
               rel="noopener noreferrer"
-              className={linkClasses('/docs')}
+              className={`text-base relative transition-all duration-200 ${
+                isBlogPage ? 
+                  isActivePath('/docs') ? "text-white font-bold border-b-2 border-white" : "text-gray-300 hover:text-white hover:font-bold"
+                  :
+                  linkClasses('/docs')
+              }`}
             >
               Documentation
             </a>
             <Link 
               to="/blog" 
-              className={linkClasses('/blog')}
+              className={`text-base relative transition-all duration-200 ${
+                isBlogPage ? 
+                  isActivePath('/blog') ? "text-white font-bold border-b-2 border-white" : "text-gray-300 hover:text-white hover:font-bold"
+                  :
+                  linkClasses('/blog')
+              }`}
             >
               Blog
             </Link>
@@ -105,7 +124,7 @@ function Header() {
       {/* Mobile menu */}
       <div className={`md:hidden transition-all duration-300 overflow-hidden ${
         isMenuOpen ? 'max-h-64' : 'max-h-0'
-      } ${scrolled ? 'bg-gray-900/80 backdrop-blur-xl rounded-b-2xl' : 'bg-black/80'}`}>
+      } ${isBlogPage ? 'bg-gray-900/60 backdrop-blur-xl rounded-b-2xl' : scrolled ? 'bg-gray-900/80 backdrop-blur-xl rounded-b-2xl' : 'bg-black/80'}`}>
         <div className="px-4 py-2">
           <Link 
             to="/" 

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import backgroundImage from '../assets/contact-bg.webp'; // Make sure to add your background image
 
-export default function Contact() {
+export default function Contact({ compact }) {
   const [formData, setFormData] = useState({
     name: '',
     company: '',
@@ -36,7 +36,7 @@ export default function Contact() {
   };
 
   return (
-    <section className="w-full p-[2vw]">
+    <section className={`w-full ${compact ? 'p-0' : 'p-[2vw]'}`}>
       <style>
         {`
           .fade-in-section {
@@ -51,21 +51,21 @@ export default function Contact() {
         `}
       </style>
       <div 
-        className="w-full bg-cover bg-center bg-no-repeat relative min-h-[700px] overflow-hidden rounded-[10px]"
+        className={`w-full bg-cover bg-center bg-no-repeat relative ${compact ? 'h-[600px]' : 'min-h-[700px]'} overflow-hidden rounded-[10px]`}
         style={{ backgroundImage: `url(${backgroundImage})` }}
       >
         {/* Dark overlay */}
         <div className="absolute inset-0 bg-black/60" />
 
         {/* Content */}
-        <div className="relative z-10 flex flex-col items-center justify-center text-center text-white h-full pt-32">
+        <div className={`relative z-10 flex flex-col items-center justify-center text-center text-white h-full ${compact ? 'pt-16' : 'pt-32'}`}>
           {/* Headings */}
           <div className="fade-in-section">
-            <h2 className="font-inter text-[75px] tracking-[-6%] text-white">
-              Get Started in Days
+            <h2 className={`font-inter ${compact ? 'text-[60px]' : 'text-[75px]'} tracking-[-6%] text-white`}>
+              Get Compliant in Days
             </h2>
-            <p className="text-[30px] tracking-[0.02em] max-w-3xl mt-1 mb-16 text-white">
-              Archon handles mandatory federal software compliance (called FedRAMP) so you don't have to.
+            <p className={`${compact ? 'text-2xl mb-8' : 'text-[30px] mb-16'} tracking-[0.02em] max-w-3xl mt-1 text-white`}>
+              Deliver Software to the Government in Months
             </p>
           </div>
 
