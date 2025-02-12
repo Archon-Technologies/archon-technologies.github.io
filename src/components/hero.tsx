@@ -21,6 +21,7 @@ export default function HeroSection() {
   const [email, setEmail] = useState("")
   const [videoLoaded, setVideoLoaded] = useState(false)
   const [scrollOpacity, setScrollOpacity] = useState(1)
+  const [isInputFocused, setIsInputFocused] = useState(false)
   const videoRef = useRef<HTMLVideoElement>(null)
 
   useEffect(() => {
@@ -66,6 +67,9 @@ export default function HeroSection() {
   }, [])
 
   useEffect(() => {
+    // Skip scroll handling if input is focused on mobile
+    if (isInputFocused && window.innerWidth <= 768) return
+    
     const handleScroll = () => {
       const scrollPosition = window.scrollY
       const opacity = Math.max(0, 1 - (scrollPosition / 400))
@@ -74,7 +78,7 @@ export default function HeroSection() {
 
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+  }, [isInputFocused])
 
   return (
     <div className="relative h-screen w-full overflow-hidden">
@@ -161,6 +165,8 @@ export default function HeroSection() {
                   placeholder="your@email.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
+                  onFocus={() => setIsInputFocused(true)}
+                  onBlur={() => setIsInputFocused(false)}
                   className="h-12 px-6 bg-white/10 text-white placeholder:text-white/70 border border-white rounded-md focus:outline-none focus:ring-2 focus:ring-white/30 transition-all w-full md:w-[280px]"
                   required
                 />
