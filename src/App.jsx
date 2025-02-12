@@ -84,7 +84,7 @@ export default function App() {
           {/* OpenGraph tags */}
           <meta property="og:title" content="Archon - FedRAMP Compliance Automation" />
           <meta property="og:description" content="Save 10 months and $1M on FedRAMP certification. Archon automates federal software compliance so you can sell to government faster." />
-          <meta property="og:image" content="/archon-og.png" />
+          <meta property="og:image" content="https://archon.ai/archon-og.png" />
           <meta property="og:url" content="https://archon.ai" />
           <meta property="og:type" content="website" />
           
@@ -92,7 +92,7 @@ export default function App() {
           <meta name="twitter:card" content="summary_large_image" />
           <meta name="twitter:title" content="Archon - FedRAMP Compliance Automation" />
           <meta name="twitter:description" content="Save 10 months and $1M on FedRAMP certification. Archon automates federal software compliance so you can sell to government faster." />
-          <meta name="twitter:image" content="/archon-og.png" />
+          <meta name="twitter:image" content="https://archon.ai/archon-og.png" />
         </Helmet>
         <Routes>
           <Route path="/how-it-works" element={<HowItWorks />} />
