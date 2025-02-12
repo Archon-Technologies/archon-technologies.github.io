@@ -19,10 +19,14 @@ function FourSteps() {
       const containerHeight = container.offsetHeight;
       const leftColumnHeight = container.querySelector('.left-column-content')?.offsetHeight || 0;
       
-      const stopStickingAt = containerTop + containerHeight - leftColumnHeight - 24;
+      // Calculate the point where we should stop sticking
+      const stopStickingAt = containerTop + containerHeight - leftColumnHeight - 120; // Adjusted to match top offset
 
       if (latest >= containerTop - 24 && latest <= stopStickingAt) {
         setSticky(true);
+      } else if (latest > stopStickingAt) {
+        // Add absolute positioning at the bottom when scrolled too far
+        setSticky('bottom');
       } else {
         setSticky(false);
       }
@@ -96,8 +100,9 @@ function FourSteps() {
           <motion.div 
             className="fade-in-section left-column-content"
             style={{
-              position: sticky ? "fixed" : "relative",
-              top: sticky ? "120px" : "auto",
+              position: sticky === true ? "fixed" : sticky === 'bottom' ? "absolute" : "relative",
+              top: sticky === true ? "120px" : sticky === 'bottom' ? "auto" : "auto",
+              bottom: sticky === 'bottom' ? "55px" : "auto",
               width: "25vw",
             }}
           >
