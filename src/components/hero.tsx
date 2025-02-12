@@ -133,20 +133,20 @@ export default function HeroSection() {
       <div className="relative h-full w-full flex flex-col justify-between">
         {/* Center Content */}
         <div className="flex-1 flex flex-col items-center justify-center text-center px-4 sm:px-6 lg:px-8">
-          <h1 className="font-inter text-4xl sm:text-5xl md:text-6xl lg:text-[72px] text-white mb-4 leading-tight tracking-tight max-w-4xl font-semibold">
+          <h1 className="font-inter text-5xl sm:text-5xl md:text-6xl lg:text-[72px] text-white mb-6 sm:mb-4 leading-tight tracking-tight max-w-4xl font-semibold">
             Sell your software to
             <br className="hidden sm:inline" /> the government
           </h1>
-          <p className="font-sans text-xl sm:text-2xl md:text-2xl lg:text-3xl text-white max-w-3xl leading-relaxed tracking-wide">
+          <p className="font-sans text-2xl sm:text-2xl md:text-2xl lg:text-3xl text-white max-w-3xl leading-relaxed tracking-wide px-4">
             Archon handles mandatory federal software compliance (called FedRAMP) so you can innovate faster.
           </p>
         </div>
 
         {/* Bottom Content - Glossy Container */}
         <div className="w-full bg-[#646464]/37 backdrop-blur-[12px] border-t border-white" style={{ opacity: scrollOpacity }}>
-          <div className="max-w-[94vw] mx-auto px-4 sm:px-6 py-6">
+          <div className="max-w-[94vw] mx-auto px-4 sm:px-6 py-8 sm:py-6">
             <div className="w-full flex flex-col md:flex-row justify-between items-center gap-6">
-              <div className="text-white text-2xl md:text-[32px] lg:text-[40px] font-sans max-w-2xl text-center md:text-left leading-tight">
+              <div className="text-white text-3xl md:text-[32px] lg:text-[40px] font-sans max-w-2xl text-center md:text-left leading-tight">
                 Save 10 months and $1M
                 <br className="hidden md:inline" /> with Archon's FastTrack
               </div>

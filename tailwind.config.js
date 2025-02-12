@@ -33,6 +33,10 @@ export default {
       animation: {
         'grain': 'grain 8s steps(10) infinite',
         'grain-slow': 'grain 12s steps(10) infinite',
+      },
+      padding: {
+        'safe-top': 'env(safe-area-inset-top)',
+        'safe-bottom': 'env(safe-area-inset-bottom)',
       }
     },
   },
