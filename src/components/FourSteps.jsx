@@ -1,8 +1,34 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link } from "react-router-dom";
+import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import Button from "../Button";
 
 function FourSteps() {
+  const containerRef = useRef(null);
+  const wrapperRef = useRef(null);
+  const [sticky, setSticky] = React.useState(false);
+  
+  const { scrollY } = useScroll();
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    // Only run sticky logic on desktop
+    if (window.innerWidth >= 768 && containerRef.current && wrapperRef.current) {
+      const container = containerRef.current;
+      const wrapper = wrapperRef.current;
+      const containerTop = container.offsetTop;
+      const containerHeight = container.offsetHeight;
+      const leftColumnHeight = container.querySelector('.left-column-content')?.offsetHeight || 0;
+      
+      const stopStickingAt = containerTop + containerHeight - leftColumnHeight - 24;
+
+      if (latest >= containerTop - 24 && latest <= stopStickingAt) {
+        setSticky(true);
+      } else {
+        setSticky(false);
+      }
+    }
+  });
+
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -24,7 +50,7 @@ function FourSteps() {
   }, []);
 
   return (
-    <div className="relative mx-[2vw] py-[8vh] bg-white">
+    <div className="relative mx-[2vw] py-[8vh] bg-white" ref={containerRef}>
       <style>
         {`
           .fade-in-section {
@@ -56,13 +82,25 @@ function FourSteps() {
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
             transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
           }
+          .sticky-container {
+            position: sticky;
+            top: 24px;
+            height: fit-content;
+          }
         `}
       </style>
 
       <div className="flex flex-col md:flex-row gap-12">
         {/* Left side - Text content */}
-        <div className="md:w-1/3">
-          <div className="md:sticky md:top-24 fade-in-section">
+        <div className="md:w-[30%]" ref={wrapperRef}>
+          <motion.div 
+            className="fade-in-section left-column-content"
+            style={{
+              position: sticky ? "fixed" : "relative",
+              top: sticky ? "120px" : "auto",
+              width: "25vw",
+            }}
+          >
             <h2 className="font-inter text-[36px] sm:text-[48px] md:text-[55px] lg:text-[55px] tracking-[-0.06em] leading-tight mb-4">
               Four Steps to FedRAMP
             </h2>
@@ -74,11 +112,11 @@ function FourSteps() {
                 LEARN MORE
               </Button>
             </Link>
-          </div>
+          </motion.div>
         </div>
 
         {/* Right side - Steps grid */}
-        <div className="md:w-2/3">
+        <div className="md:w-[80%]">
           <div className="flex flex-col gap-6">
             <div className="step-card rounded-xl p-6 bg-white">
               <div className="flex items-center gap-4 mb-3">
