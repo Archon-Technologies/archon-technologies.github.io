@@ -92,7 +92,7 @@ function Header() {
             </Link>
           </div>
           <Button 
-            className={`h-11 px-8 text-sm font-light tracking-wider uppercase flex items-center justify-center ${
+            className={`h-11 px-8 text-sm font-light tracking-wider uppercase flex items-center justify-center gap-2 ${
               scrolled ? "bg-white text-navy-900 hover:bg-gray-100" : "bg-white text-black hover:bg-gray-100"
             }`} 
             url={NOTION_URL}
@@ -139,7 +139,7 @@ function Header() {
           </Link>
           <div className="py-2">
             <Button 
-              className={`w-full h-11 text-sm font-light tracking-wider uppercase flex items-center justify-center ${
+              className={`w-full h-11 text-sm font-light tracking-wider uppercase flex items-center justify-center gap-2 ${
                 scrolled ? "bg-white text-navy-900 hover:bg-gray-100" : "bg-white text-black hover:bg-gray-100"
               }`} 
               url={NOTION_URL}
