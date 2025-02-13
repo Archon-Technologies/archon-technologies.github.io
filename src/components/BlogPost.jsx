@@ -33,7 +33,7 @@ const BlogPost = () => {
     title: "Understanding Indiana's New StateRAMP Requirements: What Software Companies Need to Know",
     date: "2025-02-11",
     image: "https://images.unsplash.com/photo-1593096966468-c7869f66def9?q=80&w=1738&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    ogImage: "https://archon.inc/archon-og.png",
+    ogImage: "https://www.archon.inc/images/archon-og.png",
     imageAlt: "Indiana State Capitol building with digital overlay representing cybersecurity",
     description: "Comprehensive guide to Indiana's 2025 StateRAMP requirements for software contractors. Learn about compliance deadlines, costs, and implementation strategies.",
     keywords: "StateRAMP, Indiana cybersecurity, government compliance, software contractors, state requirements",
@@ -95,7 +95,7 @@ Indiana's requirement reflects a trend towards cybersecurity requirements at the
       "name": "Archon",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://yoursite.com/logo.png" // Update with actual logo URL
+        "url": "https://www.archon.inc/images/logo.png"
       }
     },
     "description": post.description

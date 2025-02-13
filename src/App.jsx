@@ -12,29 +12,32 @@ import BlogPost from './components/BlogPost';
 import HowItWorks from './pages/HowItWorks';
 import BookDemo from './pages/book-demo';
 import ScrollToTop from './components/ScrollToTop';
+import { HelmetProvider } from 'react-helmet-async';
 
 export default function App() {
   return (
-    <Router>
-      <ScrollToTop />
-      <Routes>
-        <Route element={<Layout />}>
-          <Route path="/how-it-works" element={<HowItWorks />} />
-          <Route path="/book-demo" element={<BookDemo />} />
-          <Route path="/" element={
-            <>
-              <HeroSection />
-              <Staffers />
-              <InfoGrid />
-              <FastTrack />
-              <FourSteps />
-              <Contact />
-            </>
-          } />
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/blog/:id" element={<BlogPost />} />
-        </Route>
-      </Routes>
-    </Router>
+    <HelmetProvider>
+      <Router>
+        <ScrollToTop />
+        <Routes>
+          <Route element={<Layout />}>
+            <Route path="/how-it-works" element={<HowItWorks />} />
+            <Route path="/book-demo" element={<BookDemo />} />
+            <Route path="/" element={
+              <>
+                <HeroSection />
+                <Staffers />
+                <InfoGrid />
+                <FastTrack />
+                <FourSteps />
+                <Contact />
+              </>
+            } />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/:id" element={<BlogPost />} />
+          </Route>
+        </Routes>
+      </Router>
+    </HelmetProvider>
   );
 }
