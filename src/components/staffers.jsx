@@ -13,7 +13,7 @@ function Staffers() {
         <div className="flex items-center gap-8">
           <img src={Statelogo} alt="State Logo" className="h-14 w-auto object-contain" />
           <img src={Nistlogo} alt="NIST Logo" className="h-14 w-auto object-contain" />
-          <img src={HHSlogo} alt="HHS Logo" className="h-14 w-auto object-contain" />
+          <img src={HHSLogo} alt="HHS Logo" className="h-14 w-auto object-contain" />
         </div>
       </div>
     </div>
