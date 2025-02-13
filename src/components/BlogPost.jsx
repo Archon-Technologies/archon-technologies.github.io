@@ -1,6 +1,6 @@
 import React from 'react';
 import { useParams } from 'react-router-dom';
-import { Helmet } from 'react-helmet';
+import { Helmet } from 'react-helmet-async';
 import Header from './Header';
 import Markdown from 'markdown-to-jsx';
 import indianaImage from '../assets/blog/indiana-stateramp-requirements.jpg';
@@ -33,7 +33,7 @@ const BlogPost = () => {
     title: "Understanding Indiana's New StateRAMP Requirements: What Software Companies Need to Know",
     date: "2025-02-11",
     image: "https://images.unsplash.com/photo-1593096966468-c7869f66def9?q=80&w=1738&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    ogImage: "/archon-og.png",
+    ogImage: "https://archon.inc/archon-og.png",
     imageAlt: "Indiana State Capitol building with digital overlay representing cybersecurity",
     description: "Comprehensive guide to Indiana's 2025 StateRAMP requirements for software contractors. Learn about compliance deadlines, costs, and implementation strategies.",
     keywords: "StateRAMP, Indiana cybersecurity, government compliance, software contractors, state requirements",
@@ -108,14 +108,19 @@ Indiana's requirement reflects a trend towards cybersecurity requirements at the
         <meta name="description" content={post.description} />
         <meta name="keywords" content={post.keywords} />
         
-        {/* Open Graph tags */}
+        {/* Add base URL */}
+        <meta property="og:locale" content="en_US" />
+        <meta property="og:site_name" content="Archon" />
+        <meta property="og:url" content={`https://archon.inc/blog/${post.id}`} />
         <meta property="og:title" content={post.title} />
         <meta property="og:description" content={post.description} />
         <meta property="og:image" content={post.ogImage} />
+        <meta property="og:image:secure_url" content={post.ogImage} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:type" content="article" />
         <meta property="article:published_time" content={post.date} />
+        <meta property="article:author" content={post.author} />
         
         {/* Twitter Card tags */}
         <meta name="twitter:card" content="summary_large_image" />
