@@ -1,21 +1,21 @@
 import React from "react";
-import { Link } from "react-router-dom";
-import Archon from "./assets/archon.svg";
-import Capitol from "./assets/capitol-render.png";
-import Georgialogo from "./assets/georgialogo.png";
-import Icon from "./assets/icon.svg";
-import Nistlogo from "./assets/nistlogo.png";
-import Statelogo from "./assets/statelogo.png";
-import WordmarkBlack from "./assets/wordmark-black.svg";
-import YComb from "./assets/ycomb.png";
-import Button from "./Button";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Layout from "./components/Layout";
+import HeroSection from "./components/hero.tsx";
+import Staffers from "./components/staffers";
+import InfoGrid from "./components/InfoGrid";
+import FastTrack from "./components/FastTrack";
+import FourSteps from "./components/FourSteps";
+import Contact from "./components/contact";
+import Blog from './components/Blog';
+import BlogPost from './components/BlogPost';
+import HowItWorks from './pages/HowItWorks';
+import BookDemo from './pages/book-demo';
+import ScrollToTop from './components/ScrollToTop';
 
-const NOTION_URL = "https://archontechnologies.notion.site/17a00c5fa47f80a7aee0c10e961f30dd";
-
-
-function App() {
-
+export default function App() {
   return (
+<<<<<<< HEAD
     <>
       <nav className="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur-lg z-50 border-b border-gray-100">
         <div className="max-w-[1200px] mx-auto px-4 md:px-10 py-4 flex items-center justify-between">
@@ -281,8 +281,28 @@ function App() {
         } />
       </Routes>
       <Footer />
+=======
+    <Router>
+      <ScrollToTop />
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/how-it-works" element={<HowItWorks />} />
+          <Route path="/book-demo" element={<BookDemo />} />
+          <Route path="/" element={
+            <>
+              <HeroSection />
+              <Staffers />
+              <InfoGrid />
+              <FastTrack />
+              <FourSteps />
+              <Contact />
+            </>
+          } />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:id" element={<BlogPost />} />
+        </Route>
+      </Routes>
+>>>>>>> 2d37f37e96e601a02c5c36061daede60e9a99f97
     </Router>
   );
 }
-
-export default App
