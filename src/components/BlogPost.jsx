@@ -33,6 +33,7 @@ const BlogPost = () => {
     title: "Understanding Indiana's New StateRAMP Requirements: What Software Companies Need to Know",
     date: "2025-02-11",
     image: "https://images.unsplash.com/photo-1593096966468-c7869f66def9?q=80&w=1738&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    ogImage: "/archon-og.png",
     imageAlt: "Indiana State Capitol building with digital overlay representing cybersecurity",
     description: "Comprehensive guide to Indiana's 2025 StateRAMP requirements for software contractors. Learn about compliance deadlines, costs, and implementation strategies.",
     keywords: "StateRAMP, Indiana cybersecurity, government compliance, software contractors, state requirements",
@@ -84,7 +85,7 @@ Indiana's requirement reflects a trend towards cybersecurity requirements at the
     "headline": post.title,
     "datePublished": post.date,
     "dateModified": post.date,
-    "image": post.image,
+    "image": post.ogImage,
     "author": {
       "@type": "Organization",
       "name": post.author
@@ -110,7 +111,9 @@ Indiana's requirement reflects a trend towards cybersecurity requirements at the
         {/* Open Graph tags */}
         <meta property="og:title" content={post.title} />
         <meta property="og:description" content={post.description} />
-        <meta property="og:image" content={post.image} />
+        <meta property="og:image" content={post.ogImage} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
         <meta property="og:type" content="article" />
         <meta property="article:published_time" content={post.date} />
         
@@ -118,7 +121,9 @@ Indiana's requirement reflects a trend towards cybersecurity requirements at the
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={post.title} />
         <meta name="twitter:description" content={post.description} />
-        <meta name="twitter:image" content={post.image} />
+        <meta name="twitter:image" content={post.ogImage} />
+        <meta name="twitter:image:width" content="1200" />
+        <meta name="twitter:image:height" content="630" />
         
         {/* Structured data */}
         <script type="application/ld+json">
