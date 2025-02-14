@@ -22,11 +22,19 @@ export default function Footer() {
               >
                 How it Works
               </Link>
-              <Link 
-                to="/docs/Getting%20Started/Overview" 
+              <a 
+                href="https://archon.inc/docs/Getting%20Started/Overview"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-white hover:text-white/80 transition-colors font-inter"
               >
                 Documentation
+              </a>
+              <Link
+                to="/blog"
+                className="text-white hover:text-white/80 transition-colors font-inter"
+              >
+                Blog
               </Link>
               <a 
                 href="https://archontechnologies.notion.site/17a00c5fa47f80a7aee0c10e961f30dd"
