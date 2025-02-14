@@ -64,8 +64,8 @@ function HowItWorks() {
               <div className="font-mono text-gray-200 ml-4">
                 requirement: <span className="text-[#98C379]">"FedRAMP accreditation"</span>,<br/>
                 comparison: <span className="text-[#98C379]">"Similar to SOC 2"</span>,<br/>
-                standardCost: <span className="text-[#E5C07B]">1400000</span>,<br/>
-                standardTimeline: <span className="text-[#E5C07B]">18</span>, <span className="text-gray-400">// months</span><br/>
+                standardCost: <span className="text-[#E5C07B]">$1.5-2M</span>,<br/>
+                standardTimeline: <span className="text-[#E5C07B]">18-24</span>, <span className="text-gray-400">// months</span><br/>
                 level: <span className="text-[#98C379]">"moderate"</span>
               </div>
               <div className="font-mono text-gray-300">{`}`};</div>
@@ -77,8 +77,8 @@ function HowItWorks() {
             >
               <div className="font-mono text-[#98C379] mb-2">// ARCHON OPTIMIZATION</div>
               <div className="font-mono text-gray-200">
-                timeline.reduce(<span className="text-[#E5C07B]">10</span>); <span className="text-gray-400">// months</span><br/>
-                costs.reduce(<span className="text-[#E5C07B]">1000000</span>); <span className="text-gray-400">// USD</span>
+                timeline.reduce(<span className="text-[#E5C07B]">min(10 months)</span>); <span className="text-gray-400"></span><br/>
+                costs.reduce(<span className="text-[#E5C07B]">min(1M), max(POS_INFINITY)</span>); <span className="text-gray-400">// USD</span>
               </div>
             </motion.div>
           </motion.div>
