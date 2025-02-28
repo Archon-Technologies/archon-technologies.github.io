@@ -9,6 +9,7 @@ import FourSteps from "./components/FourSteps";
 import Contact from "./components/contact";
 import Blog from './components/Blog';
 import BlogPost from './components/BlogPost';
+import PrivacyPolicy from './components/PrivacyPolicy';
 import HowItWorks from './pages/HowItWorks';
 import BookDemo from './pages/book-demo';
 import ScrollToTop from './components/ScrollToTop';
@@ -23,6 +24,7 @@ export default function App() {
           <Route element={<Layout />}>
             <Route path="/how-it-works" element={<HowItWorks />} />
             <Route path="/book-demo" element={<BookDemo />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/" element={
               <>
                 <HeroSection />

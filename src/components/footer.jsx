@@ -56,6 +56,14 @@ export default function Footer() {
               <div className="text-white/70 font-inter text-sm">
                 We're on a mission to reshape the way our government uses software.
               </div>
+              <div className="mt-4">
+                <Link 
+                  to="/privacy-policy" 
+                  className="text-white/50 hover:text-white/80 transition-colors font-inter text-sm"
+                >
+                  Privacy Policy
+                </Link>
+              </div>
             </div>
             
             <div className="space-y-2">
