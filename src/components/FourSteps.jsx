@@ -87,7 +87,7 @@ function FourSteps() {
                   <h3 className="font-inter text-[20px] md:text-[24px] tracking-[-0.06em] font-semibold">Integrate</h3>
                 </div>
                 <p className="font-inter text-[16px] md:text-[18px] tracking-[-0.06em] text-gray-600 ml-[52px]">
-                  Integrate Archon's SDK into your codebase. Our lightweight SDK automatically implements required security controls and monitoring capabilities with minimal configuration needed.
+                  Integrate Archon's prebuilt infrastructure. Our pre-compliant infrastructure automatically implements required security controls and monitoring capabilities with minimal configuration needed.
                 </p>
               </div>
 
@@ -107,7 +107,7 @@ function FourSteps() {
                   <h3 className="font-inter text-[20px] md:text-[24px] tracking-[-0.06em] font-semibold">Get Your Audit</h3>
                 </div>
                 <p className="font-inter text-[16px] md:text-[18px] tracking-[-0.06em] text-gray-600 ml-[52px]">
-                  Complete your security assessment with one of our approved third-party assessment organizations (3PAOs). We'll guide you through the process and help prepare all necessary evidence for a smooth audit.
+                  Complete your security assessment with one of our partnered third-party assessment organizations (3PAOs). We'll guide you through the process and help prepare all necessary evidence for a smooth audit.
                 </p>
               </div>
 
@@ -117,7 +117,7 @@ function FourSteps() {
                   <h3 className="font-inter text-[20px] md:text-[24px] tracking-[-0.06em] font-semibold">FedRAMP Review</h3>
                 </div>
                 <p className="font-inter text-[16px] md:text-[18px] tracking-[-0.06em] text-gray-600 ml-[52px]">
-                  Wait for the PMO (Program Management Office) to review your audit results. During this final phase, we'll handle any additional information requests and help expedite the approval process.
+                  Wait for the Federal PMO (Program Management Office) to review your audit results. During this final phase, we'll handle any additional information requests and help expedite the approval process.
                 </p>
               </div>
             </div>
