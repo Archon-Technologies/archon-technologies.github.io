@@ -5,7 +5,7 @@ import WordmarkBlack from "./assets/wordmark-black.svg";
 import Archon from "./assets/archon.svg";
 import { shuffle } from 'txt-shuffle';
 
-const NOTION_URL = "https://archontechnologies.notion.site/17a00c5fa47f80a7aee0c10e961f30dd";
+const NOTION_URL = "https://trusted-melon-389.notion.site/17a00c5fa47f80a7aee0c10e961f30dd";
 
 const ComparisonItem = ({ text, archon = true }) => (
   <div className={`flex items-center gap-3 p-4 ${archon ? 'bg-gray-100' : 'bg-gray-100'} rounded-lg mb-3`}>

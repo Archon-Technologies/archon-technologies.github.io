@@ -5,7 +5,7 @@ import { shuffle } from 'txt-shuffle';
 import Archon from '../assets/archon.svg';
 import { motion } from 'framer-motion';
 
-const NOTION_URL = "https://archontechnologies.notion.site/17a00c5fa47f80a7aee0c10e961f30dd";
+const NOTION_URL = "https://trusted-melon-389.notion.site/17a00c5fa47f80a7aee0c10e961f30dd";
 
 function HowItWorks() {
   const [showContent, setShowContent] = useState(true);

@@ -37,7 +37,7 @@ export default function Footer() {
                 Blog
               </Link>
               <a 
-                href="https://archontechnologies.notion.site/17a00c5fa47f80a7aee0c10e961f30dd"
+                href="https://trusted-melon-389.notion.site/17a00c5fa47f80a7aee0c10e961f30dd"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-white hover:text-white/80 transition-colors font-inter"

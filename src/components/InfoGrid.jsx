@@ -65,7 +65,7 @@ function InfoGrid() {
           </p>
           <Button 
             className="font-inter bg-white text-black px-6 py-3 rounded tracking-[-0.06em] uppercase text-sm transition-colors duration-200 hover:bg-gray-200 w-fit flex items-center gap-2"
-            url="https://archontechnologies.notion.site/17a00c5fa47f80a7aee0c10e961f30dd"
+            url="https://trusted-melon-389.notion.site/17a00c5fa47f80a7aee0c10e961f30dd"
           >
             <span>Find your timeline</span>
           </Button>
@@ -91,7 +91,7 @@ function InfoGrid() {
           </p>
           <Button 
             className="font-inter bg-white text-black px-6 py-3 rounded tracking-[-0.06em] uppercase text-sm transition-colors duration-200 hover:bg-gray-200 w-fit flex items-center gap-2"
-            url="https://archontechnologies.notion.site/17a00c5fa47f80a7aee0c10e961f30dd"
+            url="https://trusted-melon-389.notion.site/17a00c5fa47f80a7aee0c10e961f30dd"
           >
             <span>Book a consultation</span>
           </Button>

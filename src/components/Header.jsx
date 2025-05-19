@@ -5,7 +5,7 @@ import WordmarkWhite from "../assets/archon-white.png";
 import WordmarkBlack from "../assets/wordmark-black.svg";
 import Button from "../Button";
 
-const NOTION_URL = "https://archontechnologies.notion.site/17a00c5fa47f80a7aee0c10e961f30dd";
+const NOTION_URL = "https://trusted-melon-389.notion.site/17a00c5fa47f80a7aee0c10e961f30dd";
 
 function Header({ initialScrolled = false }) {
   const [scrolled, setScrolled] = useState(initialScrolled);
@@ -179,19 +179,6 @@ function Header({ initialScrolled = false }) {
                 >
                   Blog
                 </Link>
-                <a 
-                  href="https://archon.inc/docs" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className={`text-base relative transition-all duration-200 ${
-                    isBlogPage ? 
-                      isActivePath('/docs') ? "text-white font-bold border-b-2 border-white" : "text-gray-300 hover:text-white hover:font-bold"
-                      :
-                      linkClasses('/docs')
-                  }`}
-                >
-                  Docs
-                </a>
               </div>
               <Button 
                 className={`h-11 px-8 text-sm font-light tracking-wider uppercase flex items-center justify-center gap-2 ${
@@ -289,7 +276,6 @@ function Header({ initialScrolled = false }) {
                       {[
                         { path: '/', label: 'Home' },
                         { path: '/how-it-works', label: 'How It Works' },
-                        { path: 'https://archon.inc/docs', label: 'Docs', external: true },
                         { path: '/blog', label: 'Blog' }
                       ].map(({ path, label, external }, i) => (
                         <motion.div
