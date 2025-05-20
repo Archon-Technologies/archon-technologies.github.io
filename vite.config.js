@@ -14,12 +14,26 @@ export default defineConfig({
     }
   },
   optimizeDeps: {
+    include: ['react', 'react-dom', 'react-router-dom'],
     force: true
   },
   build: {
     commonjsOptions: {
-      include: []
+      include: [/node_modules/],
+      transformMixedEsModules: true
+    },
+    rollupOptions: {
+      external: ['react', 'react-dom'],
+      output: {
+        globals: {
+          react: 'React',
+          'react-dom': 'ReactDOM'
+        }
+      }
     }
+  },
+  resolve: {
+    dedupe: ['react', 'react-dom']
   },
   logLevel: 'info',
 })
